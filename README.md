@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SkyBridge Business Solutions
 
-## Getting Started
+Next.js App Router rebuild for the SkyBridge website. The current implementation is a review
+preview: content is marked for client verification, booking and form submissions are disabled,
+and indexing is off by default.
 
-First, run the development server:
+## Development
+
+Requirements: Node.js 20 or newer and npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run test:e2e
+npm run build
+```
 
-## Learn More
+For the browser suite, install Playwright's Chromium once with
+`npx playwright install chromium`.
 
-To learn more about Next.js, take a look at the following resources:
+## Review and launch controls
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copy `.env.example` to `.env.local` for local preview configuration. Never put API keys or
+credentials in source control.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `NEXT_PUBLIC_SITE_URL` sets the canonical site origin.
+- `ALLOW_INDEXING` defaults to `false`; enable only after content, legal pages, and launch checks
+  have been approved.
+- `LEGAL_DRAFT_PREVIEW=true` exposes non-production legal drafts for review. Do not set it on
+  production.
+- `LEGAL_PAGES_APPROVED=true` enables approved legal routes and adds them to the sitemap.
 
-## Deploy on Vercel
+Booking and inquiry submissions intentionally have no backend yet. Careers shows an empty state
+until confirmed vacancies and the TimeSync API are available. See
+[`docs/LAUNCH_CHECKLIST.md`](./docs/LAUNCH_CHECKLIST.md) for deferred decisions and deployment
+requirements.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Hosting
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The application targets Hostinger Node.js Web Apps with Node.js 20 or newer. Confirm the
+account's plan, available app slot, build settings, domains, and environment variables in hPanel
+before deployment. The app expects the standard Next.js `build` script and server output.

@@ -1,151 +1,153 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { AboutAndServices } from "./_components/about-and-services";
-import { FaqAndContact } from "./_components/faq-and-contact";
-import { HeroStage } from "./_components/hero-stage";
-import { HeroStats } from "./_components/hero-stats";
-import { HeroVideo } from "./_components/hero-video";
-import { HowItWorks } from "./_components/how-it-works";
-import { SiteNav } from "./_components/site-nav";
-import { TrustAndChallenges } from "./_components/trust-and-challenges";
+import { AiAutomationBand } from "./_components/ai-automation-band";
+import { BookingNotice, ContentSection, SectionHeading } from "./_components/page-components";
+import { HeroBridgeScene } from "./_components/hero-bridge-scene";
+import { OnboardingTimeline } from "./_components/onboarding-timeline";
+import { PillarGrid } from "./_components/pillar-grid";
+import { WhySkyBridgeBand } from "./_components/why-skybridge-band";
+import { industries } from "@/features/site-content/industries";
+import { siteConfig } from "@/features/site-content/site-config";
 
-// Placeholder claims: confirm each certification is actually held before launch.
-const CERTIFICATIONS = ["ISO/IEC 27001", "SOC 2 Type II", "HIPAA", "PCI DSS"] as const;
-
-// Placeholder figures: replace with verified numbers before launch.
-const HERO_STATS = [
-  { icon: "★", value: "4.9/5", label: "Client rating", position: "right-[70px] top-[calc(22%-40px)] xl:right-[86px]" },
-  { icon: "↻", value: "98%", label: "Retention rate", position: "bottom-[14%] right-[calc(24%+30px)]" },
-] as const;
+export const metadata: Metadata = {
+  title: "Your Partner in Business Growth",
+  description:
+    "SkyBridge brings together people, technology, and operational expertise for business growth.",
+};
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <SiteNav />
-      <section
-        aria-labelledby="welcome-heading"
-        className="flex min-h-[calc(100svh-var(--hero-peek))] w-full flex-col pt-[calc(var(--nav-h)+1px)]"
-      >
-        <HeroStage className="relative isolate flex w-full flex-1 flex-col overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_top_right,#1b2a5c_0%,var(--background)_65%)]"
-        >
-          <HeroVideo />
-        </div>
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-linear-to-t from-background via-black/55 to-black/40 md:bg-linear-to-r md:from-[#060b19] md:via-[#060b19]/80 md:to-transparent"
-        />
-
-        <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-center px-5 pb-[2svh] pt-[2svh] sm:px-8 lg:px-10 short:pt-[1svh]">
-          <div className="flex w-full max-w-2xl flex-col items-start text-left [translate:calc(var(--px,0)*6px)_calc(var(--py,0)*4px)] lg:w-[45%] lg:max-w-none xl:w-[48%] xl:max-w-2xl">
-            <p className="mb-[2.5svh] flex items-center gap-3 short:hidden text-xs font-semibold uppercase tracking-[0.2em] sm:text-sm">
-              <span aria-hidden="true" className="size-2 rounded-full bg-amber-400 shadow-[0_0_0_4px_rgb(251_191_36/0.2)]" />
-              <span className="bg-linear-to-r from-[#3B82F6] via-[#60A5FA] to-[#2563EB] bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(37,99,235,0.4)]">
-                Your ambition. Our people.
-              </span>
+    <>
+      <section className="overflow-hidden bg-white">
+        <div className="mx-auto grid min-h-[calc(100svh-8rem)] max-w-7xl items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:px-10 lg:py-20">
+          <div className="relative z-10">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-(--marketing-brand-royal)">
+              BPO • Technology • Workforce • Business Solutions
             </p>
-            <h1
-              id="welcome-heading"
-              className="text-[clamp(2rem,min(9vw,9svh),5rem)] font-semibold lg:text-[clamp(2.5rem,min(5vw,8.5svh),4.25rem)] leading-[0.98] tracking-[-0.055em] [text-shadow:0_2px_24px_rgb(0_0_0/0.45)]"
-            >
-              People-powered.
-              <br />
-              <span className="inline-block bg-linear-to-r from-[#3B82F6] via-[#60A5FA] to-[#2563EB] bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(37,99,235,0.4)] [text-shadow:none]">
-                Business-
-                <wbr />
-                <span className="relative">
-                  forward.
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-1 h-1 rounded-full bg-amber-400 sm:h-1.5"
-                  />
-                </span>
-              </span>
+            <h1 className="mt-5 max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-0.05em] text-(--marketing-brand-navy) sm:text-6xl lg:text-7xl">
+              Your Partner in Business Growth
             </h1>
-            <p className="mt-[3svh] text-lg font-medium text-foreground sm:text-xl short:hidden">
-              Intelligence in every connection.
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-(--marketing-text-body)">
+              SkyBridge combines people, technology, and operational expertise
+              to help businesses establish, manage, and scale with confidence.
+              This draft positioning is pending client review.
             </p>
-            <p className="mt-2 max-w-xl text-base leading-7 text-(--hero-muted) sm:text-lg sm:leading-8 compact:hidden">
-              Behind every great business is a great team. We bring the people,
-              expertise, and care to help yours go further.
-            </p>
-            <div className="mt-[3.5svh] flex flex-wrap items-center gap-3">
-              <Link
-                href="#about"
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0A1536] transition-shadow duration-300 hover:shadow-[0_0_25px_rgba(245,158,11,0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                disabled
+                title={siteConfig.booking.reason}
+                className="inline-flex min-h-12 cursor-not-allowed items-center justify-center rounded-full bg-slate-200 px-6 text-sm font-semibold text-slate-700"
               >
-                Build your team
-                <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">
-                  <path d="M3 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </Link>
+                {siteConfig.booking.label}
+                <span className="ml-2 rounded-full bg-white px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-700">
+                  Unavailable
+                </span>
+              </button>
               <Link
-                href="#about"
-                className="inline-flex min-h-12 items-center rounded-full border border-blue-400/30 bg-blue-600/15 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-blue-600/25 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none"
+                href="/solutions"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-(--marketing-border) bg-white px-6 text-sm font-semibold text-(--marketing-brand-navy) hover:border-(--marketing-brand-royal) hover:text-(--marketing-brand-royal) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--marketing-brand-royal)"
               >
-                Meet Skybridge
+                Explore our solutions
               </Link>
             </div>
-            <ul
-              aria-label="Certifications"
-              className="mt-[3svh] flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs font-medium text-white/65 sm:text-sm short:hidden"
-            >
-              {CERTIFICATIONS.map((cert, i) => (
-                <li key={cert} className="flex items-center gap-2.5">
-                  {i > 0 && (
-                    <span aria-hidden="true" className="text-white/30">
-                      •
-                    </span>
-                  )}
-                  <span className="flex items-center gap-1.5">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 text-blue-500">
-                      <path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.4 7.5 9.5 4.3-1.1 7.5-5 7.5-9.5V6z" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-                      <path d="m8.75 12 2.25 2.25L15.5 9.75" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    {cert}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <p className="mt-4 max-w-md text-sm leading-6 text-slate-600">
+              Booking is unavailable until the appointment link is confirmed.
+            </p>
           </div>
-
-          <HeroStats stats={HERO_STATS} />
-        </div>
-        </HeroStage>
-
-        
-
-        <div className="flex h-14 w-full items-center justify-center bg-background compact:h-10">
-          <Link
-            href="#proof"
-            className="group flex items-center gap-3 rounded-full py-1 pl-1 pr-3 text-xs font-semibold uppercase tracking-[0.2em] text-(--hero-subtle) hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-          >
-            <span className="grid size-8 place-items-center overflow-hidden rounded-full border border-(--hero-border) text-(--hero-label)             group-hover:border-(--hero-label)/60 compact:size-7 motion-reduce:border-(--hero-label)/70 motion-reduce:bg-(--hero-label)/10">
-                          <svg aria-hidden="true" viewBox="0 0 16 16" className="block size-4 animate-nudge motion-reduce:animate-none">
-                <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-            Scroll to explore
-          </Link>
+          <div className="mx-auto w-full max-w-[34rem] lg:ml-auto">
+            <HeroBridgeScene />
+          </div>
         </div>
       </section>
 
-      <main className="w-full flex-1">
-        <TrustAndChallenges />
-        <AboutAndServices />
-        <HowItWorks />
-        <FaqAndContact />
-      </main>
+      <PillarGrid />
+      <AiAutomationBand />
 
-      <footer className="mx-auto w-full max-w-7xl border-t border-white/5 px-5 py-7 text-sm text-(--hero-subtle) sm:px-8 lg:px-10">
-        <p>Made for what comes next.</p>
-      </footer>
-    </div>
+      <ContentSection>
+        <SectionHeading
+          eyebrow="Priority industries"
+          title="Industry areas identified for the new site"
+          description="These are the seven priority verticals listed in the requirements; detailed service claims remain subject to review."
+        />
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {industries.map((industry) => (
+            <li
+              key={industry.id}
+              className="rounded-xl border border-(--marketing-border) bg-white p-5 text-sm font-semibold text-(--marketing-brand-navy)"
+            >
+              {industry.name}
+            </li>
+          ))}
+        </ul>
+        <Link
+          href="/industries"
+          className="mt-6 inline-flex min-h-11 items-center rounded-full border border-(--marketing-border) px-5 text-sm font-semibold text-(--marketing-brand-navy) hover:border-(--marketing-brand-royal) hover:text-(--marketing-brand-royal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--marketing-brand-royal)"
+        >
+          View industries
+        </Link>
+      </ContentSection>
+
+      <WhySkyBridgeBand />
+      <OnboardingTimeline />
+
+      <ContentSection className="bg-(--marketing-surface)">
+        <SectionHeading
+          eyebrow="Insights"
+          title="Articles are being prepared"
+          description="Four pillar-focused articles are planned. Titles and copy will be added when SkyBridge supplies and approves them."
+        />
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {["BPO", "SaaS & Technology", "EOR & Workforce", "Business Setup"].map(
+            (pillar) => (
+              <li
+                key={pillar}
+                className="rounded-2xl border border-(--marketing-border) bg-white p-5"
+              >
+                <p className="text-xs font-semibold uppercase tracking-wide text-(--marketing-brand-royal)">
+                  {pillar}
+                </p>
+                <p className="mt-3 text-sm leading-6 text-(--marketing-text-body)">
+                  Article content pending.
+                </p>
+              </li>
+            ),
+          )}
+        </ul>
+        <Link
+          href="/insights"
+          className="mt-6 inline-flex min-h-11 items-center rounded-full border border-(--marketing-border) px-5 text-sm font-semibold text-(--marketing-brand-navy) hover:border-(--marketing-brand-royal) hover:text-(--marketing-brand-royal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--marketing-brand-royal)"
+        >
+          Visit Insights
+        </Link>
+      </ContentSection>
+
+      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-[var(--marketing-section-space)]">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 rounded-3xl bg-(--marketing-brand-navy) p-7 text-white sm:p-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:p-14">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-200">
+              Continue the conversation
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
+              Ready to explore your options?
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-blue-50/90">
+              The booking calendar and online inquiry submission are not
+              configured yet. Contact details are available while those
+              services are prepared.
+            </p>
+          </div>
+          <div className="lg:justify-self-end">
+            <BookingNotice />
+            <Link
+              href="/contact"
+              className="mt-4 inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-(--marketing-brand-navy) hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              View contact details
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
-
-
-
-
-

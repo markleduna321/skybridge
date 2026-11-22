@@ -1,29 +1,80 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import "../features/site-content/marketing-tokens.css";
+import { PreviewNotice } from "./_components/page-components";
+import { SiteFooter } from "./_components/site-footer";
+import { SiteNav } from "./_components/site-nav";
+import { siteConfig } from "@/features/site-content/site-config";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const headingFont = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const bodyFont = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
+
+const monoFont = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  preload: false,
+});
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: siteConfig.brand.legalName,
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://skybridge-bpo.com",
+  email: siteConfig.contacts.find((contact) => contact.region === "Philippines")
+    ?.email,
+  telephone: siteConfig.contacts.find(
+    (contact) => contact.region === "Philippines",
+  )?.phone,
+};
 
 export const metadata: Metadata = {
-  title: "Skybridge",
-  description: "A fresh starting point for what comes next.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://skybridge-bpo.com",
+  ),
+  title: {
+    default: "SkyBridge | Your Partner in Business Growth",
+    template: "%s | SkyBridge",
+  },
+  description:
+    "SkyBridge brings together people, technology, and operational expertise for business growth.",
+  openGraph: {
+    type: "website",
+    siteName: "SkyBridge Business Solutions",
+    title: "SkyBridge | Your Partner in Business Growth",
+    description:
+      "People, technology, and operational expertise for business growth.",
+  },
+  robots: {
+    index: process.env.ALLOW_INDEXING === "true",
+    follow: process.env.ALLOW_INDEXING === "true",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className="h-full antialiased">
+      <body
+        className={`${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} marketing-theme flex min-h-full flex-col`}
+      >
+        <SiteNav />
+        <PreviewNotice />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+          }}
+        />
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

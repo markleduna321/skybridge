@@ -1,0 +1,29 @@
+.marketing-theme {
+  color-scheme: light;
+  --marketing-canvas: #ffffff;
+  --marketing-surface: #f8fafc;
+  --marketing-border: #e2e8f0;
+  --marketing-brand-royal: #1d4ed8;
+  --marketing-brand-royal-hover: #1e40af;
+  --marketing-brand-navy: #0f295c;
+  --marketing-brand-gold: #d4af37;
+  --marketing-text-body: #334155;
+  --marketing-font-heading: "Plus Jakarta Sans", sans-serif;
+  --marketing-font-body: Inter, sans-serif;
+  --marketing-font-mono: "JetBrains Mono", monospace;
+  --marketing-section-space: clamp(7.5rem, 10vw, 10rem);
+  --marketing-motion-duration: 0.75s;
+  --marketing-motion-easing: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 767px) {
+  .marketing-theme {
+    --marketing-section-space: clamp(4.5rem, 16vw, 6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-theme {
+    --marketing-motion-duration: 0ms;
+  }
+}
