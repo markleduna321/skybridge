@@ -1,178 +1,500 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import type * as Three from "three";
+import { forEachLandDot, LAT_STEP } from "./globe-land-mask";
 import { HeroStaticFallback } from "./hero-static-fallback";
 import { ThreeErrorBoundary } from "./three-error-boundary";
 
+const GLOBE_RADIUS = 2;
+const TILT_X = 0.38;
+// Longitude facing the camera on load (between Europe and the Philippines).
+const START_LONGITUDE = 78;
+const ROTATION_SPEED = 0.07;
+
+const hubs = [
+  { label: "Philippines", lat: 12.9, lon: 121.8 },
+  { label: "USA", lat: 37.1, lon: -95.7 },
+  { label: "Europe", lat: 52.2, lon: 19.1 },
+] as const;
+
+const routes: readonly [number, number][] = [
+  [0, 2],
+  [2, 1],
+  [0, 1],
+];
+
+const BRAND = {
+  royal: [0x1d, 0x4e, 0xd8],
+  navy: [0x0f, 0x29, 0x5c],
+  gold: [0xd4, 0xaf, 0x37],
+  ocean: [0xf5, 0xf8, 0xff],
+  rim: [0xc9, 0xd7, 0xfb],
+} as const;
+
 export function HeroBridgeScene() {
+  return (
+    <ThreeErrorBoundary>
+      <GlobeScene />
+    </ThreeErrorBoundary>
+  );
+}
+
+function GlobeScene() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const labelRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const [webglActive, setWebglActive] = useState(false);
 
   useEffect(() => {
+    const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!container || !canvas) return;
 
-    let disposed = false;
-    let frame = 0;
-    let renderer: import("three").WebGLRenderer | undefined;
-    let scene: import("three").Scene | undefined;
-    let camera: import("three").PerspectiveCamera | undefined;
-    let network: import("three").Group | undefined;
-    const geometries: import("three").BufferGeometry[] = [];
-    const materials: import("three").Material[] = [];
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const resize = () => {
-      if (!renderer || !camera) return;
-      const { width, height } = canvas.getBoundingClientRect();
-      if (!width || !height) return;
-      renderer.setSize(width, height, false);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-    };
-
-    const stop = () => {
-      cancelAnimationFrame(frame);
-      renderer?.setAnimationLoop(null);
-    };
-
-    const start = () => {
-      if (disposed || !renderer || !scene || !camera || !network) return;
-      if (
-        reducedMotion.matches ||
-        window.matchMedia("(max-width: 767px)").matches
-      ) {
-        canvas.style.opacity = "0";
-        stop();
-        return;
-      }
-
-      canvas.style.opacity = "1";
-      resize();
-      const render = (time: number) => {
-        if (disposed || !renderer || !scene || !camera || !network) return;
-        network.rotation.z = Math.sin(time * 0.00015) * 0.025;
-        renderer.render(scene, camera);
-        frame = requestAnimationFrame(render);
-      };
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(render);
-    };
+    const narrow = window.matchMedia("(max-width: 767px)");
+    let disposed = false;
+    let cleanup: (() => void) | undefined;
 
     const initialize = async () => {
-      try {
-        const THREE = await import("three");
-        if (disposed) return;
+      const THREE = await import("three");
+      if (disposed) return;
 
+      let renderer: Three.WebGLRenderer;
+      try {
         renderer = new THREE.WebGLRenderer({
           canvas,
           alpha: true,
           antialias: true,
           powerPreference: "low-power",
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setClearColor(0xffffff, 0);
-
-        scene = new THREE.Scene();
-        camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-        camera.position.set(0, 0, 10);
-        network = new THREE.Group();
-        scene.add(network);
-
-        const nodes = [
-          new THREE.Vector3(-3.7, -0.65, 0),
-          new THREE.Vector3(-1.25, 1.45, 0),
-          new THREE.Vector3(1.05, 0.05, 0),
-          new THREE.Vector3(3.55, 1.85, 0),
-        ];
-        const arcMaterial = new THREE.LineBasicMaterial({
-          color: 0x1d4ed8,
-          transparent: true,
-          opacity: 0.42,
-        });
-        const nodeMaterial = new THREE.PointsMaterial({
-          color: 0x1d4ed8,
-          size: 0.12,
-          sizeAttenuation: true,
-        });
-        const goldMaterial = new THREE.PointsMaterial({
-          color: 0xd4af37,
-          size: 0.085,
-          sizeAttenuation: true,
-        });
-        materials.push(arcMaterial, nodeMaterial, goldMaterial);
-
-        for (let index = 0; index < nodes.length - 1; index += 1) {
-          const from = nodes[index];
-          const to = nodes[index + 1];
-          if (!from || !to) continue;
-          const control = new THREE.Vector3(
-            (from.x + to.x) / 2,
-            Math.max(from.y, to.y) + 1.1,
-            0,
-          );
-          const curve = new THREE.QuadraticBezierCurve3(from, control, to);
-          const geometry = new THREE.BufferGeometry().setFromPoints(
-            curve.getPoints(48),
-          );
-          geometries.push(geometry);
-          network.add(new THREE.Line(geometry, arcMaterial));
-        }
-
-        const nodeGeometry = new THREE.BufferGeometry().setFromPoints(nodes);
-        geometries.push(nodeGeometry);
-        network.add(new THREE.Points(nodeGeometry, nodeMaterial));
-
-        const glintGeometry = new THREE.BufferGeometry().setFromPoints([
-          nodes[1],
-          nodes[3],
-        ]);
-        geometries.push(glintGeometry);
-        network.add(new THREE.Points(glintGeometry, goldMaterial));
-
-        const observer = new ResizeObserver(resize);
-        observer.observe(canvas);
-        reducedMotion.addEventListener("change", start);
-        window.addEventListener("resize", start);
-        start();
-
-        return () => {
-          observer.disconnect();
-          reducedMotion.removeEventListener("change", start);
-          window.removeEventListener("resize", start);
-        };
       } catch (error) {
         console.warn("WebGL is unavailable; showing the static hero artwork.", error);
-        canvas.style.opacity = "0";
+        return;
       }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setClearColor(0xffffff, 0);
+
+      const disposables: { dispose: () => void }[] = [];
+      const track = <T extends { dispose: () => void }>(item: T) => {
+        disposables.push(item);
+        return item;
+      };
+      const color = (rgb: readonly number[]) =>
+        new THREE.Vector3(rgb[0]! / 255, rgb[1]! / 255, rgb[2]! / 255);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      camera.position.set(0, 0, 9.6);
+
+      const tilt = new THREE.Group();
+      tilt.rotation.x = TILT_X;
+      scene.add(tilt);
+      const globe = new THREE.Group();
+      tilt.add(globe);
+
+      // Globe: dotted world map baked into a texture, shaded with a soft rim.
+      const landTexture = track(createLandTexture(THREE));
+      landTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      globe.add(
+        new THREE.Mesh(
+          track(new THREE.SphereGeometry(GLOBE_RADIUS, 96, 64)),
+          track(
+            new THREE.ShaderMaterial({
+              uniforms: {
+                map: { value: landTexture },
+                ocean: { value: color(BRAND.ocean) },
+                land: { value: color(BRAND.royal) },
+                rim: { value: color(BRAND.rim) },
+              },
+              vertexShader: /* glsl */ `
+                varying vec2 vUv;
+                varying vec3 vNormal;
+                void main() {
+                  vUv = uv;
+                  vNormal = normalize(normalMatrix * normal);
+                  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+              `,
+              fragmentShader: /* glsl */ `
+                uniform sampler2D map;
+                uniform vec3 ocean;
+                uniform vec3 land;
+                uniform vec3 rim;
+                varying vec2 vUv;
+                varying vec3 vNormal;
+                void main() {
+                  float facing = max(dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0);
+                  float dots = texture2D(map, vUv).a;
+                  vec3 base = mix(ocean, land, dots * mix(0.35, 0.9, facing));
+                  float fresnel = pow(1.0 - facing, 2.2);
+                  vec3 shaded = mix(base, rim, fresnel * 0.75);
+                  shaded *= 0.94 + 0.06 * dot(vNormal, normalize(vec3(-0.4, 0.6, 0.7)));
+                  gl_FragColor = vec4(shaded, 1.0);
+                }
+              `,
+            }),
+          ),
+        ),
+      );
+
+      // Atmosphere halo just outside the silhouette.
+      const atmosphere = new THREE.Mesh(
+        track(new THREE.SphereGeometry(GLOBE_RADIUS * 1.14, 64, 48)),
+        track(
+          new THREE.ShaderMaterial({
+            uniforms: { glow: { value: color(BRAND.royal) } },
+            vertexShader: /* glsl */ `
+              varying vec3 vNormal;
+              void main() {
+                vNormal = normalize(normalMatrix * normal);
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+              }
+            `,
+            fragmentShader: /* glsl */ `
+              uniform vec3 glow;
+              varying vec3 vNormal;
+              void main() {
+                float edge = clamp(-vNormal.z / 0.52, 0.0, 1.0);
+                gl_FragColor = vec4(glow, pow(edge, 2.4) * 0.22);
+              }
+            `,
+            side: THREE.BackSide,
+            transparent: true,
+            depthWrite: false,
+          }),
+        ),
+      );
+      scene.add(atmosphere);
+
+      // Arcs with a gold comet travelling along each route.
+      const hubVectors = hubs.map((hub) => latLonToVector(THREE, hub.lat, hub.lon, GLOBE_RADIUS));
+      const time = { value: 0 };
+      const arcGeometry = (from: Three.Vector3, to: Three.Vector3) => {
+        const angle = from.angleTo(to);
+        const height = 0.05 + (angle / Math.PI) * 0.16;
+        const points: Three.Vector3[] = [];
+        for (let step = 0; step <= 64; step += 1) {
+          const t = step / 64;
+          points.push(slerp(THREE, from, to, t).multiplyScalar(1 + Math.sin(Math.PI * t) * height));
+        }
+        return track(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 128, 0.011, 8, false));
+      };
+      routes.forEach(([from, to], index) => {
+        globe.add(
+          new THREE.Mesh(
+            arcGeometry(hubVectors[from]!, hubVectors[to]!),
+            track(
+              new THREE.ShaderMaterial({
+                uniforms: {
+                  time,
+                  offset: { value: index / routes.length },
+                  base: { value: color(BRAND.royal) },
+                  pulse: { value: color(BRAND.gold) },
+                },
+                vertexShader: /* glsl */ `
+                  varying float vAlong;
+                  void main() {
+                    vAlong = uv.x;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                  }
+                `,
+                fragmentShader: /* glsl */ `
+                  uniform float time;
+                  uniform float offset;
+                  uniform vec3 base;
+                  uniform vec3 pulse;
+                  varying float vAlong;
+                  void main() {
+                    float head = fract(time * 0.16 + offset) * 1.3 - 0.15;
+                    float tail = head - vAlong;
+                    float comet = tail >= 0.0 ? pow(1.0 - clamp(tail / 0.22, 0.0, 1.0), 2.0) : 0.0;
+                    gl_FragColor = vec4(mix(base, pulse, comet), 0.4 + comet * 0.6);
+                  }
+                `,
+                transparent: true,
+                depthWrite: false,
+              }),
+            ),
+          ),
+        );
+      });
+
+      // Hub markers with expanding gold ripples.
+      const markerTexture = track(createMarkerTexture(THREE));
+      globe.add(
+        new THREE.Points(
+          track(
+            new THREE.BufferGeometry().setFromPoints(
+              hubVectors.map((hub) => hub.clone().multiplyScalar(1.004)),
+            ),
+          ),
+          track(
+            new THREE.PointsMaterial({
+              size: 0.26,
+              map: markerTexture,
+              transparent: true,
+              depthWrite: false,
+            }),
+          ),
+        ),
+      );
+      const rippleGeometry = track(new THREE.RingGeometry(0.82, 1, 48));
+      const forward = new THREE.Vector3(0, 0, 1);
+      const ripples = hubVectors.flatMap((hub, hubIndex) =>
+        [0, 0.5].map((phase) => {
+          const material = track(
+            new THREE.MeshBasicMaterial({
+              color: 0xd4af37,
+              transparent: true,
+              depthWrite: false,
+              side: THREE.DoubleSide,
+            }),
+          );
+          const mesh = new THREE.Mesh(rippleGeometry, material);
+          mesh.position.copy(hub).multiplyScalar(1.003);
+          mesh.quaternion.setFromUnitVectors(forward, hub.clone().normalize());
+          globe.add(mesh);
+          return { mesh, material, phase: phase + hubIndex * 0.21 };
+        }),
+      );
+
+      const startRotation = THREE.MathUtils.degToRad(-90 - START_LONGITUDE);
+      globe.rotation.y = startRotation;
+      const pointer = { x: 0, y: 0 };
+      const eased = { x: 0, y: 0 };
+      const projected = new THREE.Vector3();
+      const normal = new THREE.Vector3();
+      const toCamera = new THREE.Vector3();
+      let frame = 0;
+      let running = false;
+      let visible = true;
+      let last = performance.now();
+      let elapsed = 0;
+
+      const resize = () => {
+        const { width, height } = container.getBoundingClientRect();
+        if (!width || !height) return;
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+      };
+
+      const update = (delta: number) => {
+        elapsed += delta;
+        time.value = elapsed;
+        globe.rotation.y = startRotation + elapsed * ROTATION_SPEED;
+        eased.x += (pointer.x - eased.x) * 0.05;
+        eased.y += (pointer.y - eased.y) * 0.05;
+        tilt.rotation.x = TILT_X + eased.y * 0.12;
+        tilt.rotation.y = eased.x * 0.22;
+        for (const ripple of ripples) {
+          const progress = (elapsed * 0.45 + ripple.phase) % 1;
+          ripple.mesh.scale.setScalar(0.04 + progress * 0.2);
+          ripple.material.opacity = (1 - progress) * 0.75;
+        }
+      };
+
+      const placeLabels = () => {
+        scene.updateMatrixWorld();
+        const { width, height } = container.getBoundingClientRect();
+        hubVectors.forEach((hub, index) => {
+          const label = labelRefs.current[index];
+          if (!label) return;
+          projected.copy(hub).applyMatrix4(globe.matrixWorld);
+          normal.copy(projected).normalize();
+          toCamera.copy(camera.position).sub(projected).normalize();
+          const facing = normal.dot(toCamera);
+          projected.project(camera);
+          const x = (projected.x * 0.5 + 0.5) * width;
+          const y = (-projected.y * 0.5 + 0.5) * height;
+          label.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -165%)`;
+          label.style.opacity = String(Math.max(0, Math.min(1, (facing - 0.15) * 4)));
+        });
+      };
+
+      const render = () => {
+        renderer.render(scene, camera);
+        placeLabels();
+      };
+
+      const loop = (now: number) => {
+        if (!running) return;
+        const delta = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        update(delta);
+        render();
+        frame = requestAnimationFrame(loop);
+      };
+
+      const sync = () => {
+        if (disposed) return;
+        if (narrow.matches) {
+          running = false;
+          cancelAnimationFrame(frame);
+          setWebglActive(false);
+          return;
+        }
+        resize();
+        setWebglActive(true);
+        if (reducedMotion.matches) {
+          running = false;
+          cancelAnimationFrame(frame);
+          update(0);
+          render();
+          return;
+        }
+        if (visible && !running) {
+          running = true;
+          last = performance.now();
+          frame = requestAnimationFrame(loop);
+        } else if (!visible) {
+          running = false;
+          cancelAnimationFrame(frame);
+        }
+      };
+
+      const onPointerMove = (event: PointerEvent) => {
+        pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+        pointer.y = (event.clientY / window.innerHeight) * 2 - 1;
+      };
+
+      const resizeObserver = new ResizeObserver(() => {
+        resize();
+        if (!running && !narrow.matches) render();
+      });
+      resizeObserver.observe(container);
+      const intersectionObserver = new IntersectionObserver(([entry]) => {
+        visible = entry?.isIntersecting ?? true;
+        sync();
+      });
+      intersectionObserver.observe(container);
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      reducedMotion.addEventListener("change", sync);
+      narrow.addEventListener("change", sync);
+      sync();
+
+      cleanup = () => {
+        running = false;
+        cancelAnimationFrame(frame);
+        resizeObserver.disconnect();
+        intersectionObserver.disconnect();
+        window.removeEventListener("pointermove", onPointerMove);
+        reducedMotion.removeEventListener("change", sync);
+        narrow.removeEventListener("change", sync);
+        disposables.forEach((item) => item.dispose());
+        renderer.dispose();
+      };
     };
 
-    let removeListeners: (() => void) | undefined;
-    void initialize().then((cleanup) => {
-      removeListeners = cleanup;
+    void initialize().catch((error: unknown) => {
+      console.warn("Could not start the hero scene; showing the static artwork.", error);
     });
 
     return () => {
       disposed = true;
-      stop();
-      removeListeners?.();
-      geometries.forEach((geometry) => geometry.dispose());
-      materials.forEach((material) => material.dispose());
-      renderer?.dispose();
+      cleanup?.();
     };
   }, []);
 
   return (
-    <ThreeErrorBoundary>
-      <div className="relative aspect-square w-full max-w-[36rem]">
-        <div className="absolute inset-0">
-          <HeroStaticFallback />
-        </div>
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-700 motion-reduce:transition-none"
-        />
+    <div
+      ref={containerRef}
+      data-hero-scene={webglActive ? "webgl" : "fallback"}
+      className="relative aspect-square w-full"
+    >
+      <div
+        className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${webglActive ? "opacity-0" : "opacity-100"}`}
+      >
+        <HeroStaticFallback />
       </div>
-    </ThreeErrorBoundary>
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className={`absolute inset-0 h-full w-full transition-opacity duration-1000 motion-reduce:transition-none ${webglActive ? "opacity-100" : "opacity-0"}`}
+      />
+      <div aria-hidden="true" className={`pointer-events-none absolute inset-0 ${webglActive ? "" : "hidden"}`}>
+        {hubs.map((hub, index) => (
+          <span
+            key={hub.label}
+            ref={(element) => {
+              labelRefs.current[index] = element;
+            }}
+            className="absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded-full border border-blue-100 bg-white/95 px-3 py-1 text-xs font-semibold text-(--marketing-brand-navy) opacity-0 shadow-[0_8px_20px_-10px_rgba(15,41,92,0.45)] will-change-transform"
+          >
+            <span className="size-1.5 rounded-full bg-(--marketing-brand-gold)" />
+            {hub.label}
+          </span>
+        ))}
+      </div>
+    </div>
   );
+}
+
+function latLonToVector(THREE: typeof Three, lat: number, lon: number, radius: number) {
+  const phi = THREE.MathUtils.degToRad(90 - lat);
+  const theta = THREE.MathUtils.degToRad(lon + 180);
+  return new THREE.Vector3(
+    -radius * Math.sin(phi) * Math.cos(theta),
+    radius * Math.cos(phi),
+    radius * Math.sin(phi) * Math.sin(theta),
+  );
+}
+
+function slerp(THREE: typeof Three, from: Three.Vector3, to: Three.Vector3, t: number) {
+  const start = from.clone().normalize();
+  const end = to.clone().normalize();
+  const angle = start.angleTo(end);
+  if (angle < 1e-6) return start.multiplyScalar(from.length());
+  const sinAngle = Math.sin(angle);
+  return new THREE.Vector3()
+    .addScaledVector(start, Math.sin((1 - t) * angle) / sinAngle)
+    .addScaledVector(end, Math.sin(t * angle) / sinAngle)
+    .multiplyScalar(from.length());
+}
+
+/** Equirectangular alpha mask of land dots; dots are widened toward the poles so they stay round on the sphere. */
+function createLandTexture(THREE: typeof Three) {
+  const width = 4096;
+  const height = 2048;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (context) {
+    const radius = (height / 180) * LAT_STEP * 0.3;
+    context.fillStyle = "#fff";
+    forEachLandDot((lat, lon) => {
+      const x = ((lon + 180) / 360) * width;
+      const y = ((90 - lat) / 180) * height;
+      const stretch = 1 / Math.max(Math.cos(THREE.MathUtils.degToRad(lat)), 0.2);
+      context.beginPath();
+      context.ellipse(x, y, radius * stretch, radius, 0, 0, Math.PI * 2);
+      context.fill();
+    });
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.NoColorSpace;
+  return texture;
+}
+
+function createMarkerTexture(THREE: typeof Three) {
+  const size = 64;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext("2d");
+  if (context) {
+    context.fillStyle = "#ffffff";
+    context.beginPath();
+    context.arc(size / 2, size / 2, size * 0.46, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = "#0f295c";
+    context.beginPath();
+    context.arc(size / 2, size / 2, size * 0.3, 0, Math.PI * 2);
+    context.fill();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
 }

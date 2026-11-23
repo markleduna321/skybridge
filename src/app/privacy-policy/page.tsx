@@ -42,9 +42,11 @@ export default function PrivacyPolicyPage() {
             <li>Review consent wording before enabling forms or analytics.</li>
           </ul>
           <p className="mt-6 text-sm leading-6">
-            Current implementation status: the inquiry form is disabled, career
-            applications are not accepted, and analytics are not enabled.
-            Update this statement if the implementation changes.
+            Current implementation status: the inquiry form validates input in
+            the browser and opens the visitor&apos;s own email app addressed to
+            info@skybridge-bpo.com (no data is stored by the website). Career
+            CVs are sent by email, and analytics are not enabled. Update this
+            statement if the implementation changes.
           </p>
         </div>
       </ContentSection>

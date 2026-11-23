@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "../features/site-content/marketing-tokens.css";
-import { PreviewNotice } from "./_components/page-components";
+import { BookingModal } from "./_components/booking-modal";
 import { SiteFooter } from "./_components/site-footer";
 import { SiteNav } from "./_components/site-nav";
 import { siteConfig } from "@/features/site-content/site-config";
@@ -33,6 +33,13 @@ const organizationSchema = {
   telephone: siteConfig.contacts.find(
     (contact) => contact.region === "Philippines",
   )?.phone,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "San Carlos City",
+    addressRegion: "Negros Occidental",
+    postalCode: "6127",
+    addressCountry: "PH",
+  },
 };
 
 export const metadata: Metadata = {
@@ -65,7 +72,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className={`${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} marketing-theme flex min-h-full flex-col`}
       >
         <SiteNav />
-        <PreviewNotice />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -74,6 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <BookingModal />
       </body>
     </html>
   );

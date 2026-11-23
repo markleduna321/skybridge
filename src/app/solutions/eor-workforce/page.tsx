@@ -4,7 +4,7 @@ import { getSolution, SolutionPage } from "../_components/solution-page";
 export const metadata: Metadata = {
   title: "EOR & Workforce Solutions",
   description:
-    "Draft overview of Philippine Employer of Record and workforce solution categories.",
+    "Hire via EOR in the Philippines without a local entity — contracts, payroll, statutory compliance, and HR administration managed.",
 };
 
 export default function EorWorkforcePage() {

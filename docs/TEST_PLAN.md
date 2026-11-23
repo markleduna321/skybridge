@@ -13,21 +13,23 @@
 The full matrix below remains the target for a production launch. Until the corresponding client
 inputs arrive, the current preview must instead satisfy these safety gates:
 
-- Booking/demo buttons are disabled; no calendar modal or iframe is rendered.
-- Contact form controls are disabled and cannot submit; no request is sent or persisted.
-- Careers shows an empty vacancy state and accepts no applications.
+- Booking/demo buttons open `<BookingModal />`. Without `NEXT_PUBLIC_BOOKING_URL` it shows
+  regional contacts and an inquiry link instead of the calendar iframe.
+- The contact form validates client-side and hands off to the visitor's email app (`mailto`);
+  no request is sent to or persisted by the site.
+- Careers shows an empty vacancy state with an "Email your CV" link and no on-site application.
 - Legal routes are not found by default. A review build may expose them with
   `LEGAL_DRAFT_PREVIEW=true`; approved production publication requires `LEGAL_PAGES_APPROVED=true`.
 - Analytics is absent until consent and privacy language are approved.
-- TC-14, TC-15’s booking behavior, TC-16, TC-19, and TC-23 remain deferred for integration UAT;
-  verify the explicit unavailable/disabled states locally instead.
+- TC-14, the calendar-iframe part of TC-15, TC-16's server response/Resend delivery, TC-19, and
+  TC-23 remain deferred for integration UAT.
 - TC-21 redirect status and Hostinger resource behavior require a deployed staging domain. The
   route rules return 301, but do not imply that DNS, domain ownership, SSL, or cutover has been
   completed.
-- Lighthouse/Core Web Vitals and the full 1440px/375px axe scan remain staging QA gates.
-- The current automated preview suite passes 5 Vitest tests and 8 Playwright tests. Playwright
-  currently checks the homepage and contact page for serious/critical axe violations; this is a
-  targeted smoke check, not completion of TC-03 or the full route/viewport accessibility matrix.
+- Lighthouse/Core Web Vitals and the 375px axe scan remain staging QA gates.
+- The current automated suite passes 6 Vitest tests and 9 Playwright tests. Playwright scans all
+  12 public routes at 1440px for serious/critical axe violations, opens/closes the booking dialog,
+  and checks inline contact-form validation.
 - Run browser checks with `npm run test:e2e`; install Chromium once with
   `npx playwright install chromium`.
 

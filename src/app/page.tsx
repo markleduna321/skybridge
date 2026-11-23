@@ -1,61 +1,75 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AiAutomationBand } from "./_components/ai-automation-band";
-import { BookingNotice, ContentSection, SectionHeading } from "./_components/page-components";
+import { BookingButton } from "./_components/booking-button";
 import { HeroBridgeScene } from "./_components/hero-bridge-scene";
+import {
+  ClosingCtaBand,
+  FeaturedInsightsPreview,
+  IndustriesShowcase,
+  WhySkyBridgeBand,
+} from "./_components/home-sections";
 import { OnboardingTimeline } from "./_components/onboarding-timeline";
+import { buttonStyles } from "./_components/page-components";
 import { PillarGrid } from "./_components/pillar-grid";
-import { WhySkyBridgeBand } from "./_components/why-skybridge-band";
-import { industries } from "@/features/site-content/industries";
-import { siteConfig } from "@/features/site-content/site-config";
 
 export const metadata: Metadata = {
   title: "Your Partner in Business Growth",
   description:
-    "SkyBridge brings together people, technology, and operational expertise for business growth.",
+    "SkyBridge combines dedicated Philippine talent, modern business technology, and local operational expertise so you can establish, manage, and scale your business with confidence.",
 };
 
 export default function Home() {
   return (
     <>
-      <section className="overflow-hidden bg-white">
-        <div className="mx-auto grid min-h-[calc(100svh-8rem)] max-w-7xl items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:px-10 lg:py-20">
+      <section className="relative overflow-hidden bg-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_70%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-48 top-10 size-[42rem] rounded-full bg-blue-100/60 blur-3xl"
+        />
+        <div className="relative mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-7xl items-center gap-6 px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,11fr)_minmax(0,10fr)] lg:px-10 lg:py-12">
           <div className="relative z-10">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-(--marketing-brand-royal)">
+            <p className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-(--marketing-brand-royal) backdrop-blur">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-(--marketing-brand-gold)" />
               BPO • Technology • Workforce • Business Solutions
             </p>
-            <h1 className="mt-5 max-w-3xl text-5xl font-semibold leading-[1.04] tracking-[-0.05em] text-(--marketing-brand-navy) sm:text-6xl lg:text-7xl">
-              Your Partner in Business Growth
+            <h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-[1.02] tracking-[-0.05em] text-(--marketing-brand-navy) sm:text-6xl lg:text-7xl">
+              Your Partner in{" "}
+              <span className="bg-gradient-to-r from-(--marketing-brand-royal) to-[#3b6ef5] bg-clip-text text-transparent">
+                Business Growth
+              </span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-(--marketing-text-body)">
-              SkyBridge combines people, technology, and operational expertise
-              to help businesses establish, manage, and scale with confidence.
-              This draft positioning is pending client review.
+            <p className="mt-6 max-w-xl text-lg leading-8 text-(--marketing-text-body)">
+              SkyBridge combines dedicated Philippine talent, modern business
+              technology, and local operational expertise so you can establish,
+              manage, and scale your business with confidence.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                disabled
-                title={siteConfig.booking.reason}
-                className="inline-flex min-h-12 cursor-not-allowed items-center justify-center rounded-full bg-slate-200 px-6 text-sm font-semibold text-slate-700"
-              >
-                {siteConfig.booking.label}
-                <span className="ml-2 rounded-full bg-white px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-slate-700">
-                  Unavailable
-                </span>
-              </button>
-              <Link
-                href="/solutions"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-(--marketing-border) bg-white px-6 text-sm font-semibold text-(--marketing-brand-navy) hover:border-(--marketing-brand-royal) hover:text-(--marketing-brand-royal) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--marketing-brand-royal)"
-              >
-                Explore our solutions
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <BookingButton />
+              <Link href="/solutions" className={buttonStyles.secondary}>
+                Explore Our Solutions
               </Link>
             </div>
-            <p className="mt-4 max-w-md text-sm leading-6 text-slate-600">
-              Booking is unavailable until the appointment link is confirmed.
-            </p>
+            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-(--marketing-border) pt-6">
+              {[
+                ["4", "Integrated pillars"],
+                ["25", "Service categories"],
+                ["3", "Regional contacts"],
+              ].map(([value, label]) => (
+                <div key={label} className="flex flex-col">
+                  <dt className="text-xs leading-5 text-slate-500">{label}</dt>
+                  <dd className="order-first font-heading text-2xl font-semibold text-(--marketing-brand-navy)">
+                    {value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <div className="mx-auto w-full max-w-[34rem] lg:ml-auto">
+          <div className="relative mx-auto w-full max-w-[40rem] lg:mr-[-2rem]">
             <HeroBridgeScene />
           </div>
         </div>
@@ -63,91 +77,11 @@ export default function Home() {
 
       <PillarGrid />
       <AiAutomationBand />
-
-      <ContentSection>
-        <SectionHeading
-          eyebrow="Priority industries"
-          title="Industry areas identified for the new site"
-          description="These are the seven priority verticals listed in the requirements; detailed service claims remain subject to review."
-        />
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((industry) => (
-            <li
-              key={industry.id}
-              className="rounded-xl border border-(--marketing-border) bg-white p-5 text-sm font-semibold text-(--marketing-brand-navy)"
-            >
-              {industry.name}
-            </li>
-          ))}
-        </ul>
-        <Link
-          href="/industries"
-          className="mt-6 inline-flex min-h-11 items-center rounded-full border border-(--marketing-border) px-5 text-sm font-semibold text-(--marketing-brand-navy) hover:border-(--marketing-brand-royal) hover:text-(--marketing-brand-royal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--marketing-brand-royal)"
-        >
-          View industries
-        </Link>
-      </ContentSection>
-
+      <IndustriesShowcase />
       <WhySkyBridgeBand />
       <OnboardingTimeline />
-
-      <ContentSection className="bg-(--marketing-surface)">
-        <SectionHeading
-          eyebrow="Insights"
-          title="Articles are being prepared"
-          description="Four pillar-focused articles are planned. Titles and copy will be added when SkyBridge supplies and approves them."
-        />
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {["BPO", "SaaS & Technology", "EOR & Workforce", "Business Setup"].map(
-            (pillar) => (
-              <li
-                key={pillar}
-                className="rounded-2xl border border-(--marketing-border) bg-white p-5"
-              >
-                <p className="text-xs font-semibold uppercase tracking-wide text-(--marketing-brand-royal)">
-                  {pillar}
-                </p>
-                <p className="mt-3 text-sm leading-6 text-(--marketing-text-body)">
-                  Article content pending.
-                </p>
-              </li>
-            ),
-          )}
-        </ul>
-        <Link
-          href="/insights"
-          className="mt-6 inline-flex min-h-11 items-center rounded-full border border-(--marketing-border) px-5 text-sm font-semibold text-(--marketing-brand-navy) hover:border-(--marketing-brand-royal) hover:text-(--marketing-brand-royal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--marketing-brand-royal)"
-        >
-          Visit Insights
-        </Link>
-      </ContentSection>
-
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-[var(--marketing-section-space)]">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 rounded-3xl bg-(--marketing-brand-navy) p-7 text-white sm:p-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:p-14">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-200">
-              Continue the conversation
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
-              Ready to explore your options?
-            </h2>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-blue-50/90">
-              The booking calendar and online inquiry submission are not
-              configured yet. Contact details are available while those
-              services are prepared.
-            </p>
-          </div>
-          <div className="lg:justify-self-end">
-            <BookingNotice />
-            <Link
-              href="/contact"
-              className="mt-4 inline-flex min-h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-(--marketing-brand-navy) hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              View contact details
-            </Link>
-          </div>
-        </div>
-      </section>
+      <FeaturedInsightsPreview />
+      <ClosingCtaBand />
     </>
   );
 }

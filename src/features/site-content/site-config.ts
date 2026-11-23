@@ -1,8 +1,6 @@
-import type {
-  AvailabilityStatus,
-  NavigationLink,
-  RegionalContact,
-} from "./types";
+import type { NavigationLink, RegionalContact } from "./types";
+
+type SocialLink = { label: "LinkedIn" | "Facebook"; href: string };
 
 type SiteConfig = {
   brand: {
@@ -10,26 +8,33 @@ type SiteConfig = {
     legalName: string;
     tagline: string;
     positioningStatement: string;
+    footerBlurb: string;
   };
+  headquarters: string;
   navigation: readonly NavigationLink[];
   contacts: readonly RegionalContact[];
+  socials: readonly SocialLink[];
   booking: {
     label: string;
-    status: AvailabilityStatus;
-    reason: string;
+    /** Google Calendar appointment page; the modal falls back to direct contacts when empty. */
+    url: string | undefined;
   };
   inquiryForm: {
-    status: AvailabilityStatus;
-    reason: string;
+    recipient: string;
+    /** "mailto" opens the visitor's email client until a server-side delivery adapter exists. */
+    delivery: "mailto";
   };
   careers: {
     source: "TimeSync";
     status: "no-vacancies";
     roles: readonly never[];
+    applicationEmail: string;
   };
   showTestimonials: boolean;
   contentReviewRequired: boolean;
 };
+
+const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL?.trim();
 
 export const siteConfig = {
   brand: {
@@ -39,7 +44,10 @@ export const siteConfig = {
       "SKYBRIDGE — Your Partner in Business Growth | BPO • Technology • Workforce • Business Solutions",
     positioningStatement:
       "SkyBridge – Your Integrated Business Solutions Partner: We combine people, technology and operational expertise to help businesses establish, manage and scale with confidence.",
+    footerBlurb:
+      "Combining skilled workforce solutions, custom technology, and local operational setup so businesses can establish, manage, and scale with confidence.",
   },
+  headquarters: "San Carlos City, Negros Occidental, 6127 Philippines",
   navigation: [
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
@@ -80,20 +88,25 @@ export const siteConfig = {
       email: "jacek@uhryn.pl",
     },
   ],
+  socials: [] as SocialLink[],
   booking: {
     label: "Book a Discovery Call Now",
-    status: "unavailable",
-    reason: "The public scheduling link has not been supplied yet.",
+    url: bookingUrl ? bookingUrl : undefined,
   },
   inquiryForm: {
-    status: "ui-only",
-    reason: "Submission is disabled until delivery and spam protection are configured.",
+    recipient: "info@skybridge-bpo.com",
+    delivery: "mailto",
   },
   careers: {
     source: "TimeSync",
     status: "no-vacancies",
     roles: [],
+    applicationEmail: "info@skybridge-bpo.com",
   },
   showTestimonials: false,
   contentReviewRequired: true,
 } satisfies SiteConfig;
+
+export function telHref(phone: string) {
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}

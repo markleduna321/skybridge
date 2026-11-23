@@ -4,7 +4,7 @@ import { getSolution, SolutionPage } from "../_components/solution-page";
 export const metadata: Metadata = {
   title: "Business Setup & Operational Development",
   description:
-    "Draft overview of business setup and operational development categories.",
+    "Philippine business registration (SEC, BIR, LGU permits), SOP design, HR policies, and operational consulting.",
 };
 
 export default function BusinessSetupPage() {

@@ -9,11 +9,7 @@ test("home presents approved structure without placeholder evidence", async ({
   await expect(
     page.getByRole("heading", { name: "Your Partner in Business Growth" }),
   ).toBeVisible();
-  await expect(
-    page
-      .getByRole("main")
-      .getByRole("button", { name: /Book a Discovery Call Now.*Unavailable/ }),
-  ).toBeDisabled();
+  await expect(page.locator("[data-hero-scene]")).toHaveCount(1);
   await expect(page.getByRole("navigation")).toHaveCount(1);
   await expect(page.getByText("1,200+", { exact: true })).toHaveCount(0);
   await expect(page.getByText("4.9/5", { exact: true })).toHaveCount(0);
@@ -22,7 +18,7 @@ test("home presents approved structure without placeholder evidence", async ({
   await expect(page.locator("main [data-pillar-chip]")).toHaveCount(4);
   const onboardingSection = page.locator("section").filter({
     has: page.getByRole("heading", {
-      name: "A clear path from discovery to ongoing support",
+      name: "From Discovery Call to Full Operations",
     }),
   });
   await expect(onboardingSection.locator("ol > li")).toHaveCount(8);
@@ -70,23 +66,41 @@ test("all documented public routes render", async ({ page }) => {
   }
 });
 
-test("contact form is disabled and does not accept submissions", async ({
+test("booking button opens the discovery call dialog", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+
+  await page
+    .getByRole("main")
+    .getByRole("button", { name: "Book a Discovery Call Now" })
+    .first()
+    .click();
+  const dialog = page.getByRole("dialog", {
+    name: "Let's talk about your goals",
+  });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Close booking dialog" }).click();
+  await expect(dialog).toBeHidden();
+});
+
+test("contact form validates required fields before sending", async ({
   page,
 }) => {
   await page.goto("/contact");
+  await page.waitForLoadState("networkidle");
 
+  const form = page.getByRole("form", { name: "Inquiry form" });
+  await expect(form).toHaveCount(1);
+  await form.getByRole("button", { name: "Send inquiry" }).click();
+  await expect(form.getByText("Please enter your full name.")).toBeVisible();
+  await expect(form.getByLabel(/Full name/)).toBeFocused();
+
+  await form.getByLabel(/Business email/).fill("not-an-email");
+  await form.getByRole("button", { name: "Send inquiry" }).click();
   await expect(
-    page.getByRole("form", { name: "Inquiry form preview" }),
-  ).toHaveCount(1);
-  await expect(page.locator("form input").first()).toBeDisabled();
-  await expect(page.locator("form button[type=submit]")).toBeDisabled();
-  await expect(
-    page.getByText(
-      "This is a visual preview only. Online submissions are disabled; no information is collected or sent.",
-    ),
+    form.getByText("Please enter a valid email address."),
   ).toBeVisible();
 });
-
 test("EOR page contains its disclaimer and no comparison table", async ({
   page,
 }) => {
@@ -132,10 +146,23 @@ test("contact and footer expose the same regional contacts", async ({
   }
 });
 
-test("homepage and contact page have no serious accessibility violations", async ({
+test("public pages have no serious accessibility violations", async ({
   page,
 }) => {
-  for (const route of ["/", "/contact"]) {
+  for (const route of [
+    "/",
+    "/about",
+    "/why-skybridge",
+    "/industries",
+    "/careers",
+    "/contact",
+    "/insights",
+    "/solutions",
+    "/solutions/bpo-services",
+    "/solutions/saas-technology",
+    "/solutions/eor-workforce",
+    "/solutions/business-setup",
+  ]) {
     await page.goto(route);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])

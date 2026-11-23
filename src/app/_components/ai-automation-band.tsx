@@ -1,61 +1,76 @@
-import { ConceptualLabel, SectionHeading } from "./page-components";
+import { Bot, UserCheck, Workflow } from "lucide-react";
+import { AiWorkflowDemo } from "./ai-workflow-demo";
+import { IllustrativeLabel, SectionHeading } from "./page-components";
 
-const stages = [
-  "Incoming request",
-  "Human review + workflow",
-  "Status and reporting",
+const capabilities = [
+  {
+    icon: Workflow,
+    title: "Inside BPO workflows",
+    description: "Teams use automation to route, tag, and draft — then review before anything reaches your customers.",
+  },
+  {
+    icon: Bot,
+    title: "Inside CRM pipelines",
+    description: "Lead capture, enrichment, and follow-up tasks move automatically through your sales pipeline.",
+  },
+  {
+    icon: UserCheck,
+    title: "Inside our software",
+    description: "HRIS, timekeeping, and reporting tools remove manual spreadsheet work from everyday operations.",
+  },
 ];
 
 export function AiAutomationBand() {
   return (
-    <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-[var(--marketing-section-space)]">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div>
+    <section
+      aria-labelledby="ai-heading"
+      className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-[var(--marketing-section-space)]"
+    >
+      <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div className="lg:sticky lg:top-28">
           <SectionHeading
+            id="ai-heading"
             eyebrow="Cross-cutting capability"
-            title="Practical automation, guided by people"
-            description="AI integration and automation are included in the documented technology direction. Specific capabilities and results require client confirmation."
+            title="Practical AI & Automation Across Every Workflow"
+            description="We don't treat AI as a buzzword or an isolated add-on. Across our BPO teams, CRM pipelines, and proprietary software, we pair skilled professionals with practical automation so your operation runs faster with fewer errors."
           />
-          <ul className="mt-7 space-y-3">
-            {[
-              "Review workflows before proposing automation.",
-              "Keep people responsible for decisions and customer interactions.",
-              "Confirm tools, safeguards, and measurable outcomes for each project.",
-            ].map((item) => (
-              <li key={item} className="flex gap-3 text-sm leading-6">
-                <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-(--marketing-brand-gold)" />
-                <span>{item}</span>
+          <ul className="mt-8 space-y-5">
+            {capabilities.map(({ icon: Icon, title, description }) => (
+              <li key={title} className="flex gap-4">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-(--marketing-brand-royal)">
+                  <Icon aria-hidden="true" className="size-5" />
+                </span>
+                <span>
+                  <span className="block font-semibold text-(--marketing-brand-navy)">
+                    {title}
+                  </span>
+                  <span className="mt-1 block text-sm leading-6">{description}</span>
+                </span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="rounded-3xl border border-(--marketing-border) bg-(--marketing-surface) p-5 sm:p-7">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-(--marketing-brand-navy)">
-              Workflow concept
-            </p>
-            <ConceptualLabel />
-          </div>
-          <p className="mt-2 text-xs leading-5 text-slate-600">
-            Illustrative interface only — not a live system or performance
-            report.
-          </p>
-          <ol className="mt-6 grid gap-3 sm:grid-cols-3">
-            {stages.map((stage, index) => (
-              <li
-                key={stage}
-                className="rounded-xl border border-(--marketing-border) bg-white p-4"
-              >
-                <span className="font-mono text-xs text-(--marketing-brand-royal)">
-                  0{index + 1}
-                </span>
-                <p className="mt-3 text-sm font-medium text-(--marketing-brand-navy)">
-                  {stage}
-                </p>
-              </li>
-            ))}
-          </ol>
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-blue-100 via-white to-amber-50 blur-2xl"
+          />
+          <figure className="relative overflow-hidden rounded-3xl border border-(--marketing-border) bg-white shadow-[0_40px_80px_-40px_rgba(15,41,92,0.45)]">
+            <div className="flex items-center justify-between gap-3 border-b border-(--marketing-border) bg-(--marketing-surface) px-5 py-3">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="size-2.5 rounded-full bg-slate-300" />
+                <span className="size-2.5 rounded-full bg-slate-300" />
+                <span className="size-2.5 rounded-full bg-slate-300" />
+              </div>
+              <IllustrativeLabel />
+            </div>
+            <AiWorkflowDemo />
+            <figcaption className="sr-only">
+              Illustrative example of requests moving through automated steps
+              and human review.
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

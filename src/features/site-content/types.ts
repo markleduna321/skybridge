@@ -6,12 +6,6 @@ export type SolutionPillarId =
 
 export type ContentReviewStatus = "client-review" | "approved";
 
-export type AvailabilityStatus =
-  | "available"
-  | "unavailable"
-  | "ui-only"
-  | "pending-integration";
-
 export type NavigationLink = {
   label: string;
   href: string;
@@ -30,27 +24,45 @@ export type ServiceCategory = {
   items: readonly string[];
 };
 
+export type ProductPreviewKind =
+  | "hris"
+  | "lead-generation"
+  | "hosting"
+  | "crm"
+  | "custom-apps";
+
 export type ProductPreview = {
   name: string;
-  status: "conceptual";
+  kind: ProductPreviewKind;
+  description: string;
   ctaLabel: "Book a Demo";
-  availability: AvailabilityStatus;
+};
+
+export type FaqItem = {
+  question: string;
+  answer: string;
 };
 
 export type SolutionPillar = {
   id: SolutionPillarId;
+  number: string;
   title: string;
+  shortTitle: string;
   route: string;
+  headline: string;
+  subheadline: string;
   summary: string;
   reviewStatus: ContentReviewStatus;
   categories: readonly ServiceCategory[];
   products?: readonly ProductPreview[];
+  faqs: readonly FaqItem[];
   regulatoryDisclaimer?: string;
 };
 
 export type Industry = {
   id: string;
   name: string;
+  support: string;
   reviewStatus: ContentReviewStatus;
 };
 

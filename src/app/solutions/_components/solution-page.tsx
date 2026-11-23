@@ -1,14 +1,32 @@
+import type { ComponentType } from "react";
 import Link from "next/link";
 import type { SolutionPillar, SolutionPillarId } from "@/features/site-content/types";
 import { solutions } from "@/features/site-content/solutions";
+import { BookingButton } from "../../_components/booking-button";
+import { ClosingCtaBand } from "../../_components/home-sections";
 import {
-  BookingNotice,
-  ConceptualLabel,
+  buttonStyles,
   ContentSection,
-  DraftBadge,
+  faqSchema,
+  FaqList,
+  IllustrativeLabel,
+  JsonLd,
   PageHero,
   SectionHeading,
 } from "../../_components/page-components";
+import { pillarIcons } from "../../_components/pillar-icons";
+import {
+  ComplianceDisclaimer,
+  ComplianceLedgerCard,
+  EngagementModels,
+  EorResponsibilitySplit,
+  FrictionCollapseCard,
+  LaunchCard,
+  LaunchMilestoneRail,
+  ShiftCoverageCard,
+  ValueStrip,
+} from "./pillar-features";
+import { ProductMock } from "./product-mocks";
 
 export function getSolution(id: SolutionPillarId): SolutionPillar {
   const solution = solutions.find((item) => item.id === id);
@@ -18,13 +36,23 @@ export function getSolution(id: SolutionPillarId): SolutionPillar {
   return solution;
 }
 
+const heroVisuals: Record<SolutionPillarId, ComponentType> = {
+  "bpo-services": ShiftCoverageCard,
+  "saas-technology": FrictionCollapseCard,
+  "eor-workforce": ComplianceLedgerCard,
+  "business-setup": LaunchCard,
+};
+
 export function SolutionPage({ solution }: { solution: SolutionPillar }) {
+  const HeroVisual = heroVisuals[solution.id];
+  const Icon = pillarIcons[solution.id];
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: solution.title,
-    description: solution.summary,
+    description: solution.subheadline,
     serviceType: solution.categories.map((category) => category.title),
+    areaServed: ["PH", "US", "EU"],
     provider: {
       "@type": "Organization",
       name: "SkyBridge Business Solutions",
@@ -33,147 +61,163 @@ export function SolutionPage({ solution }: { solution: SolutionPillar }) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={faqSchema(solution.faqs)} />
       <PageHero
-        eyebrow={`Solution pillar · ${solution.categories.length} documented categories`}
-        title={solution.title}
-        description={solution.summary}
+        eyebrow={`Pillar ${solution.number} · ${solution.shortTitle}`}
+        title={solution.headline}
+        description={solution.subheadline}
+        aside={<HeroVisual />}
       >
-        <DraftBadge />
+        <BookingButton />
+        <Link href="#services" className={buttonStyles.secondary}>
+          View services
+        </Link>
       </PageHero>
 
-      <ContentSection>
-        <SectionHeading
-          eyebrow="Proposed scope"
-          title="Service categories from the project brief"
-          description="The list reflects the supplied requirements. SkyBridge must confirm availability, delivery scope, and public wording before launch."
-        />
-        <ul className="mt-8 grid gap-4 md:grid-cols-2">
-          {solution.categories.map((category, index) => (
-            <li
-              key={category.id}
-              className="rounded-2xl border border-(--marketing-border) bg-white p-6 sm:p-7"
-            >
-              <span className="font-mono text-xs font-semibold tabular-nums text-(--marketing-brand-royal)">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-3 text-lg font-semibold text-(--marketing-brand-navy)">
-                {category.title}
-              </h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {category.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full bg-(--marketing-surface) px-3 py-1.5 text-xs leading-5 text-(--marketing-text-body)"
-                  >
-                    {item}
+      <ContentSection id="services" labelledBy="services-heading">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <span className="grid size-12 place-items-center rounded-2xl bg-blue-50 text-(--marketing-brand-royal)">
+              <Icon aria-hidden="true" className="size-6" />
+            </span>
+            <div className="mt-5">
+              <SectionHeading
+                id="services-heading"
+                eyebrow={`${solution.categories.length} service categories`}
+                title={`What ${solution.shortTitle} Covers`}
+              />
+            </div>
+            <nav aria-label={`${solution.shortTitle} categories`} className="mt-6 hidden lg:block">
+              <ul className="space-y-1 border-l border-(--marketing-border)">
+                {solution.categories.map((category, index) => (
+                  <li key={category.id}>
+                    <a
+                      href={`#${category.id}`}
+                      className="-ml-px flex gap-3 border-l-2 border-transparent py-1.5 pl-4 text-sm text-slate-600 hover:border-(--marketing-brand-royal) hover:text-(--marketing-brand-navy) focus-visible:outline-2 focus-visible:outline-(--marketing-brand-royal)"
+                    >
+                      <span className="font-mono text-xs text-slate-500">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {category.title}
+                    </a>
                   </li>
                 ))}
               </ul>
-            </li>
-          ))}
-        </ul>
-      </ContentSection>
-
-      {solution.products && (
-        <ContentSection className="bg-(--marketing-surface)">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading
-              eyebrow="Technology portfolio"
-              title="Conceptual product previews"
-              description="Names and descriptions are draft content. These cards are not representations of functioning or currently available products."
-            />
-            <ConceptualLabel />
+            </nav>
           </div>
-          <ul className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {solution.products.map((product) => (
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {solution.categories.map((category, index) => (
               <li
-                key={product.name}
-                className="flex min-h-52 flex-col rounded-2xl border border-(--marketing-border) bg-white p-6"
+                key={category.id}
+                id={category.id}
+                className="scroll-mt-28 rounded-2xl border border-(--marketing-border) bg-white p-6 transition-colors hover:border-blue-200 motion-reduce:transition-none sm:p-7"
               >
-                <span className="text-xs font-semibold uppercase tracking-wide text-(--marketing-brand-royal)">
-                  Conceptual interface
+                <span className="font-mono text-xs font-semibold tabular-nums text-(--marketing-brand-royal)">
+                  {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-4 text-lg font-semibold text-(--marketing-brand-navy)">
-                  {product.name}
+                <h3 className="mt-3 text-lg font-semibold text-(--marketing-brand-navy)">
+                  {category.title}
                 </h3>
-                <p className="mt-3 flex-1 text-sm leading-6 text-(--marketing-text-body)">
-                  Product details and availability pending client confirmation.
-                </p>
-                <button
-                  type="button"
-                  disabled
-                  title="Demo scheduling is not configured."
-                  className="mt-5 min-h-10 cursor-not-allowed self-start rounded-full border border-(--marketing-border) px-4 text-sm font-semibold text-slate-600 opacity-70"
-                >
-                  {product.ctaLabel} — unavailable
-                </button>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {category.items.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-full bg-(--marketing-surface) px-3 py-1.5 text-xs font-medium leading-5 text-(--marketing-text-body) ring-1 ring-inset ring-(--marketing-border)"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
-        </ContentSection>
-      )}
+        </div>
+      </ContentSection>
 
       {solution.id === "bpo-services" && (
         <ContentSection className="bg-(--marketing-surface)">
+          <EngagementModels />
+        </ContentSection>
+      )}
+
+      {solution.products && (
+        <ContentSection className="bg-(--marketing-surface)" labelledBy="products-heading">
           <SectionHeading
-            eyebrow="Engagement models · draft"
-            title="Potential ways to structure support"
-            description="Confirm which models SkyBridge currently offers before publishing."
+            id="products-heading"
+            eyebrow="Technology portfolio"
+            title="Systems Ready to Deploy for Your Team"
+            description="Explore the platforms we implement and support, then book a demo to see one configured for your workflow."
           />
-          <ul className="mt-7 grid gap-3 sm:grid-cols-3">
-            {["Dedicated Specialist", "Managed Team", "Flexible Scaling"].map(
-              (model) => (
-                <li
-                  key={model}
-                  className="rounded-xl border border-(--marketing-border) bg-white p-5 text-sm font-semibold text-(--marketing-brand-navy)"
+          <ul className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {solution.products.map((product, index) => (
+              <li
+                key={product.name}
+                className={`flex flex-col rounded-3xl border border-(--marketing-border) bg-white p-6 ${index === 0 ? "xl:col-span-2" : ""}`}
+              >
+                <div className="relative rounded-2xl bg-gradient-to-br from-blue-50 to-white p-4">
+                  <IllustrativeLabel className="absolute right-3 top-3 z-10" />
+                  <div className="pt-7">
+                    <ProductMock kind={product.kind} />
+                  </div>
+                </div>
+                <h3 className="mt-6 text-lg font-semibold text-(--marketing-brand-navy)">
+                  {product.name}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-6">{product.description}</p>
+                <BookingButton
+                  topic={product.name}
+                  variant="secondary"
+                  className="mt-6 min-h-11! self-start"
                 >
-                  {model}
-                </li>
-              ),
-            )}
+                  {product.ctaLabel}
+                </BookingButton>
+              </li>
+            ))}
           </ul>
-        </ContentSection>
-      )}
-
-      {solution.regulatoryDisclaimer && (
-        <ContentSection>
-          <aside className="rounded-2xl border border-amber-300 border-l-4 bg-amber-50 p-6">
-            <p className="text-xs font-bold uppercase tracking-wide text-slate-700">
-              Required EOR disclaimer · legal review required
-            </p>
-            <p className="mt-3 text-sm leading-6 text-slate-800">
-              {solution.regulatoryDisclaimer}
-            </p>
-          </aside>
-        </ContentSection>
-      )}
-
-      <ContentSection className="bg-(--marketing-surface)">
-        <div className="grid gap-8 rounded-3xl border border-(--marketing-border) bg-white p-6 sm:p-9 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center">
-          <div>
-            <SectionHeading
-              eyebrow="Next steps"
-              title="Discuss a potential fit"
-              description="Booking is not available yet. Contact details are available while scheduling and online inquiry tools are prepared."
-            />
+          <div className="mt-12">
+            <ValueStrip />
           </div>
-          <div className="lg:justify-self-end">
-            <BookingNotice />
-            <Link
-              href="/contact"
-              className="mt-4 inline-flex min-h-11 items-center rounded-full bg-(--marketing-brand-royal) px-5 text-sm font-semibold text-white hover:bg-(--marketing-brand-royal-hover) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--marketing-brand-royal)"
-            >
-              View contact details
-            </Link>
+        </ContentSection>
+      )}
+
+      {solution.id === "eor-workforce" && (
+        <ContentSection className="bg-(--marketing-surface)">
+          <EorResponsibilitySplit />
+        </ContentSection>
+      )}
+
+      {solution.id === "business-setup" && (
+        <ContentSection className="bg-(--marketing-surface)">
+          <SectionHeading
+            eyebrow="Launch milestones"
+            title="From Registration to a Running Operation"
+            description="Each milestone builds on the last, so your business is established correctly and ready to operate."
+          />
+          <div className="mt-10">
+            <LaunchMilestoneRail />
+          </div>
+        </ContentSection>
+      )}
+
+      <ContentSection labelledBy="faq-heading">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
+          <SectionHeading
+            id="faq-heading"
+            eyebrow="FAQs"
+            title="Common Questions"
+            description="Have a question that isn't covered here? Book a discovery call and we'll walk through it with you."
+          />
+          <div className="space-y-6">
+            <FaqList faqs={solution.faqs} />
+            {solution.regulatoryDisclaimer && (
+              <ComplianceDisclaimer text={solution.regulatoryDisclaimer} />
+            )}
           </div>
         </div>
       </ContentSection>
+
+      <ClosingCtaBand />
     </>
   );
 }

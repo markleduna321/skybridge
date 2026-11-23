@@ -3,7 +3,8 @@ import { getSolution, SolutionPage } from "../_components/solution-page";
 
 export const metadata: Metadata = {
   title: "BPO Services",
-  description: "Draft overview of SkyBridge BPO service categories.",
+  description:
+    "Dedicated Philippine BPO teams for customer experience, virtual assistance, back-office operations, sales, and digital marketing.",
 };
 
 export default function BpoServicesPage() {

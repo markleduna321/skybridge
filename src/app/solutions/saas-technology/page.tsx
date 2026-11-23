@@ -4,7 +4,7 @@ import { getSolution, SolutionPage } from "../_components/solution-page";
 export const metadata: Metadata = {
   title: "SaaS & Technology Solutions",
   description:
-    "Draft overview of SkyBridge technology and automation categories.",
+    "HRIS, lead generation, web hosting, Zoho CRM, custom applications, and practical AI automation built around your team.",
 };
 
 export default function SaasTechnologyPage() {

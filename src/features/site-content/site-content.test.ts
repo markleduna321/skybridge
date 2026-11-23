@@ -41,12 +41,26 @@ describe("site content", () => {
     ]);
   });
 
-  it("keeps unavailable integrations and unverified evidence gated", () => {
-    expect(siteConfig.booking.status).toBe("unavailable");
-    expect(siteConfig.inquiryForm.status).toBe("ui-only");
+  it("routes booking and inquiries through configured channels and keeps unverified evidence gated", () => {
+    expect(siteConfig.booking.url).toBe(
+      process.env.NEXT_PUBLIC_BOOKING_URL?.trim() || undefined,
+    );
+    expect(siteConfig.inquiryForm).toEqual({
+      recipient: "info@skybridge-bpo.com",
+      delivery: "mailto",
+    });
     expect(siteConfig.careers.roles).toHaveLength(0);
     expect(siteConfig.showTestimonials).toBe(false);
     expect(siteConfig.contentReviewRequired).toBe(true);
+  });
+
+  it("gives every pillar FAQs and every product a description", () => {
+    for (const solution of solutions) {
+      expect(solution.faqs.length).toBeGreaterThan(0);
+      for (const product of solution.products ?? []) {
+        expect(product.description.length).toBeGreaterThan(0);
+      }
+    }
   });
 
   it("does not expose internal product names in public solution data", () => {
