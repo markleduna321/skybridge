@@ -1,6 +1,7 @@
 import type { NavigationLink, RegionalContact } from "./types";
 
 type SocialLink = { label: "LinkedIn" | "Facebook"; href: string };
+type CareerRole = { title: string };
 
 type SiteConfig = {
   brand: {
@@ -16,8 +17,8 @@ type SiteConfig = {
   socials: readonly SocialLink[];
   booking: {
     label: string;
-    /** Google Calendar appointment page; the modal falls back to direct contacts when empty. */
-    url: string | undefined;
+    url: string;
+    embedCalendar: boolean;
   };
   inquiryForm: {
     recipient: string;
@@ -26,15 +27,20 @@ type SiteConfig = {
   };
   careers: {
     source: "TimeSync";
-    status: "no-vacancies";
-    roles: readonly never[];
+    status: "open" | "no-vacancies";
+    roles: readonly CareerRole[];
     applicationEmail: string;
   };
   showTestimonials: boolean;
   contentReviewRequired: boolean;
 };
 
-const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL?.trim();
+const defaultCalendarUrl = "https://calendar.google.com/calendar/u/0/r";
+const configuredBookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL?.trim();
+const bookingUrl = configuredBookingUrl || defaultCalendarUrl;
+const embedCalendar = Boolean(
+  configuredBookingUrl && configuredBookingUrl !== defaultCalendarUrl,
+);
 
 export const siteConfig = {
   brand: {
@@ -88,10 +94,16 @@ export const siteConfig = {
       email: "jacek@uhryn.pl",
     },
   ],
-  socials: [] as SocialLink[],
+  socials: [
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/skybridge-bpo-solutions/posts/?feedView=all",
+    },
+  ] satisfies readonly SocialLink[],
   booking: {
     label: "Book a Discovery Call Now",
-    url: bookingUrl ? bookingUrl : undefined,
+    url: bookingUrl,
+    embedCalendar,
   },
   inquiryForm: {
     recipient: "info@skybridge-bpo.com",
@@ -99,8 +111,13 @@ export const siteConfig = {
   },
   careers: {
     source: "TimeSync",
-    status: "no-vacancies",
-    roles: [],
+    status: "open",
+    roles: [
+      { title: "Automotive Quotes Processor" },
+      { title: "Accounting Virtual Assistant" },
+      { title: "Executive Assistant" },
+      { title: "Business Development Representative" },
+    ],
     applicationEmail: "info@skybridge-bpo.com",
   },
   showTestimonials: false,

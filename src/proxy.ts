@@ -19,10 +19,7 @@ export function proxy(request: NextRequest) {
   const hostname = request.nextUrl.hostname.toLowerCase();
 
   if (LEGACY_HOSTS.has(hostname)) {
-    url.protocol = "https:";
-    url.hostname = PRIMARY_HOST;
-    url.port = "";
-    return NextResponse.redirect(url, 301);
+    return new NextResponse("This domain has been retired.", { status: 410 });
   }
 
   if (hostname === `www.${PRIMARY_HOST}`) {

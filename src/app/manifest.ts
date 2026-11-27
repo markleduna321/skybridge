@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "SkyBridge Business Solutions",
     short_name: "SkyBridge",
-    description: "Your Partner in Business Growth",
+    description: "Build and run your Philippine operations with one partner.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

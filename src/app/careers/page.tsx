@@ -33,7 +33,6 @@ const benefits = [
 ];
 
 export default function CareersPage() {
-  const cvSubject = encodeURIComponent("Career interest – SkyBridge");
   return (
     <>
       <PageHero
@@ -69,30 +68,36 @@ export default function CareersPage() {
         <SectionHeading
           id="openings-heading"
           eyebrow="Open positions"
-          title="Current Openings"
+          title="Join the SkyBridge Team"
+          description="Explore our current openings. Role summaries and qualifications will be added as they are finalized."
         />
-        <div className="mt-10 grid gap-8 rounded-3xl border border-(--marketing-border) bg-white p-8 sm:p-12 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center">
-          <span className="grid size-16 place-items-center rounded-2xl bg-blue-50 text-(--marketing-brand-royal)">
-            <Briefcase aria-hidden="true" className="size-8" />
-          </span>
-          <div>
-            <h3 className="text-xl font-semibold text-(--marketing-brand-navy)">
-              No open roles right now
-            </h3>
-            <p className="mt-2 max-w-2xl leading-7">
-              New positions are posted here as soon as they open. You are welcome
-              to send your CV now and we will keep it on file for future roles
-              that match your experience.
-            </p>
-          </div>
-          <a
-            href={`mailto:${siteConfig.careers.applicationEmail}?subject=${cvSubject}`}
-            className={buttonStyles.primary}
-          >
-            <Mail aria-hidden="true" className="size-4" />
-            Email your CV
-          </a>
-        </div>
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2">
+          {siteConfig.careers.roles.map((role) => (
+            <li
+              key={role.title}
+              className="flex flex-col justify-between gap-6 rounded-3xl border border-(--marketing-border) bg-white p-7 sm:p-8"
+            >
+              <div>
+                <span className="grid size-12 place-items-center rounded-2xl bg-blue-50 text-(--marketing-brand-royal)">
+                  <Briefcase aria-hidden="true" className="size-6" />
+                </span>
+                <h3 className="mt-5 text-xl font-semibold text-(--marketing-brand-navy)">
+                  {role.title}
+                </h3>
+              </div>
+              <a
+                href={`mailto:${siteConfig.careers.applicationEmail}?subject=${encodeURIComponent(`Application - ${role.title}`)}`}
+                className={buttonStyles.secondary}
+              >
+                <Mail aria-hidden="true" className="size-4" />
+                Apply by email
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm leading-6">
+          To apply, email your CV and mention the role title in your message.
+        </p>
       </ContentSection>
     </>
   );

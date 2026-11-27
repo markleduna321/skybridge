@@ -31,10 +31,9 @@ export function SiteFooter() {
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-heading text-lg font-bold tracking-[-0.03em] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="inline-flex rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            <BrandMark />
-            {siteConfig.brand.legalName}
+            <BrandMark className="h-auto w-40 sm:w-48" variant="white" />
           </Link>
           <p className="mt-4 text-sm font-semibold text-(--marketing-brand-gold)">
             Your Integrated Business Solutions Partner.

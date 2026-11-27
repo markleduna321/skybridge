@@ -35,10 +35,10 @@ export default function OpenGraphImage() {
             lineHeight: 1.08,
           }}
         >
-          Your Partner in Business Growth
+          Build and run your Philippine operations with one partner.
         </div>
         <div style={{ marginTop: 28, fontSize: 28, color: "#334155" }}>
-          BPO · Technology · Workforce · Business Solutions
+          People · Technology · Local operations
         </div>
       </div>
     ),

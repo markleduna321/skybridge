@@ -41,10 +41,9 @@ export function SiteNav() {
       <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-5 px-5 sm:px-8 lg:min-h-18 lg:px-10">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 rounded font-heading text-xl font-bold tracking-[-0.04em] text-(--marketing-brand-navy) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--marketing-brand-royal)"
+          className="flex shrink-0 items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--marketing-brand-royal)"
         >
-          <BrandMark />
-          {siteConfig.brand.headerName}
+          <BrandMark className="h-auto w-28 sm:w-32" />
         </Link>
 
         <button

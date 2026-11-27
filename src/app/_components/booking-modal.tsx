@@ -19,6 +19,7 @@ export function BookingModal() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [topic, setTopic] = useState<string | undefined>();
   const bookingUrl = siteConfig.booking.url;
+  const embedCalendar = siteConfig.booking.embedCalendar;
 
   const close = useCallback(() => dialogRef.current?.close(), []);
 
@@ -82,7 +83,7 @@ export function BookingModal() {
           </div>
         </header>
 
-        {bookingUrl ? (
+        {embedCalendar ? (
           <iframe
             src={bookingUrl}
             title="Book a discovery call with SkyBridge"
@@ -112,9 +113,19 @@ export function BookingModal() {
               </div>
               <div>
                 <p className="text-sm leading-6">
-                  Reach the regional team that suits your time zone and we will
-                  confirm a time that works for you.
+                  Open Google Calendar to check availability, or reach the
+                  regional team that suits your time zone and we will confirm a
+                  time that works for you.
                 </p>
+                <a
+                  href={bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-(--marketing-border) px-4 text-sm font-semibold text-(--marketing-brand-navy) hover:border-(--marketing-brand-royal) hover:text-(--marketing-brand-royal)"
+                >
+                  Open Google Calendar
+                  <ExternalLink aria-hidden="true" className="size-4" />
+                </a>
                 <ul className="mt-5 space-y-3">
                   {siteConfig.contacts.map((contact) => (
                     <li

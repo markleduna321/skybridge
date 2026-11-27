@@ -29,9 +29,9 @@ Until supplied or approved, keep booking unavailable, show no open vacancies, an
 ## 2. Home Page (`/`)
 
 - **Section 1 (`<HeroSection />` + `<HeroBridgeScene />`):**
-  - Eyebrow: `BPO • Technology • Workforce • Business Solutions`
-  - H1: **Your Partner in Business Growth**
-  - Subheadline: SkyBridge combines dedicated Philippine talent, modern business technology, and local operational expertise so you can establish, manage, and scale your business with confidence.
+  - Eyebrow: `People • Technology • Local Operations`
+  - H1: **Build and run your Philippine operations with one partner.**
+  - Subheadline: Bring dedicated Philippine talent, business technology, and local operating expertise together—without managing four separate vendors.
   - CTAs: **Book a Discovery Call Now** | **Explore Our Solutions**
 - **Section 2 (`<PillarGrid />`):**
   - Heading: **Four Pillars Built to Scale Together**

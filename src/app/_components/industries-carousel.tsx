@@ -10,12 +10,24 @@ const COUNT = industries.length;
 // Desktop rings repeat the industries so the wide ring stays densely packed.
 const DESKTOP_LOOPS = 2;
 const AUTO_SPEED = 7; // degrees per second
+const HOVER_SPEED = AUTO_SPEED * 0.2;
 const RESUME_DELAY = 3500;
 const CARD_GAP = 36;
 const PERSPECTIVE = 2000;
 
 const wrap = (value: number, size = COUNT) => ((value % size) + size) % size;
 const shortest = (delta: number) => ((((delta + 180) % 360) + 360) % 360) - 180;
+
+type CardOffset = { x: number; y: number; vx: number; vy: number };
+type CardDrag = {
+  pointerId: number;
+  slot: number;
+  x: number;
+  y: number;
+  startX: number;
+  startY: number;
+  moved: boolean;
+};
 
 export function IndustriesCarousel() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -27,7 +39,9 @@ export function IndustriesCarousel() {
   const resumeAt = useRef(0);
   const reduced = useRef(false);
   const hovering = useRef(false);
-  const drag = useRef<{ x: number; start: number; moved: boolean } | null>(null);
+  const drag = useRef<CardDrag | null>(null);
+  const offsets = useRef(new Map<number, CardOffset>());
+  const suppressClick = useRef(false);
   const [slots, setSlots] = useState(COUNT);
   const slotsRef = useRef(COUNT);
   const [active, setActive] = useState(0);
@@ -41,7 +55,13 @@ export function IndustriesCarousel() {
     cardRefs.current.forEach((card, index) => {
       if (!card) return;
       const facing = Math.cos(((angle.current + index * step) * Math.PI) / 180);
-      card.style.transform = `rotateY(${index * step}deg) translateZ(${radius.current}px)`;
+      const offset = offsets.current.get(index);
+      const rotation = (angle.current * Math.PI) / 180;
+      // Counter the ring rotation so dragging follows the pointer's screen axes.
+      const translation = offset
+        ? `translate3d(${offset.x * Math.cos(rotation)}px,${offset.y}px,${offset.x * Math.sin(rotation)}px) `
+        : "";
+      card.style.transform = `${translation}rotateY(${index * step}deg) translateZ(${radius.current}px)`;
       // Opacity/filter on the preserve-3d parent would flatten it, so fade the faces.
       const opacity = String(0.45 + 0.55 * Math.max(0, facing));
       const filter = facing < 0.5 ? `saturate(${0.6 + facing * 0.8})` : "";
@@ -139,6 +159,30 @@ export function IndustriesCarousel() {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       if (visible) {
+        let changed = false;
+        offsets.current.forEach((offset, slot) => {
+          if (drag.current?.slot === slot) return;
+          if (reduced.current) {
+            offsets.current.delete(slot);
+          } else {
+            // Substeps keep the damped spring stable across slower frames.
+            const steps = Math.max(1, Math.ceil(dt / (1 / 120)));
+            const step = dt / steps;
+            for (let i = 0; i < steps; i++) {
+              offset.vx += (-180 * offset.x - 24 * offset.vx) * step;
+              offset.vy += (-180 * offset.y - 24 * offset.vy) * step;
+              offset.x += offset.vx * step;
+              offset.y += offset.vy * step;
+            }
+            if (
+              Math.hypot(offset.x, offset.y) < 0.1 &&
+              Math.hypot(offset.vx, offset.vy) < 0.1
+            ) {
+              offsets.current.delete(slot);
+            }
+          }
+          changed = true;
+        });
         if (target.current !== null) {
           const delta = target.current - angle.current;
           angle.current += delta * Math.min(1, dt * 7);
@@ -146,17 +190,17 @@ export function IndustriesCarousel() {
             angle.current = target.current;
             target.current = null;
           }
-          render();
+          changed = true;
         } else if (
           !reduced.current &&
-          !drag.current &&
-          !hovering.current &&
-          !stage.contains(document.activeElement) &&
+          !stage.querySelector(":focus-visible") &&
           now > resumeAt.current
         ) {
-          angle.current -= AUTO_SPEED * dt;
-          render();
+          angle.current -=
+            (hovering.current || drag.current ? HOVER_SPEED : AUTO_SPEED) * dt;
+          changed = true;
         }
+        if (changed) render();
       }
       frame = requestAnimationFrame(loop);
     };
@@ -170,37 +214,57 @@ export function IndustriesCarousel() {
     };
   }, [render]);
 
-  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    drag.current = { x: event.clientX, start: angle.current, moved: false };
+  const onPointerDown = (
+    event: React.PointerEvent<HTMLLIElement>,
+    slot: number,
+  ) => {
+    if (!event.isPrimary || event.button !== 0 || drag.current) return;
+    const offset = offsets.current.get(slot);
+    drag.current = {
+      pointerId: event.pointerId,
+      slot,
+      x: event.clientX,
+      y: event.clientY,
+      startX: offset?.x ?? 0,
+      startY: offset?.y ?? 0,
+      moved: false,
+    };
+    suppressClick.current = false;
     target.current = null;
+    // Native focus scrolling can shift a transformed card between down and click.
+    event.preventDefault();
+    const link = event.currentTarget.querySelector("a");
+    link?.focus({ preventScroll: true });
+    link?.setPointerCapture(event.pointerId);
   };
 
-  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+  const onPointerMove = (event: React.PointerEvent<HTMLLIElement>) => {
     const state = drag.current;
-    if (!state) return;
+    if (!state || state.pointerId !== event.pointerId) return;
     const dx = event.clientX - state.x;
-    if (!state.moved && Math.abs(dx) > 6) {
+    const dy = event.clientY - state.y;
+    if (!state.moved && Math.hypot(dx, dy) > 6) {
       state.moved = true;
-      event.currentTarget.setPointerCapture(event.pointerId);
     }
     if (state.moved) {
-      angle.current = state.start + dx * 0.25;
+      offsets.current.set(state.slot, {
+        x: state.startX + dx,
+        y: state.startY + dy,
+        vx: 0,
+        vy: 0,
+      });
       render();
     }
   };
 
-  const endDrag = () => {
+  const endDrag = (event: React.PointerEvent<HTMLLIElement>) => {
     const state = drag.current;
-    if (!state) return;
-    if (state.moved) {
-      goTo(wrap(Math.round((-angle.current * slotsRef.current) / 360)));
-      // Keep the flag until the click that follows pointerup is suppressed.
-      setTimeout(() => {
-        drag.current = null;
-      }, 0);
-    } else {
-      drag.current = null;
+    if (!state || state.pointerId !== event.pointerId) return;
+    suppressClick.current = state.moved && event.type === "pointerup";
+    drag.current = null;
+    const link = event.currentTarget.querySelector("a");
+    if (link?.hasPointerCapture(event.pointerId)) {
+      link.releasePointerCapture(event.pointerId);
     }
   };
 
@@ -208,11 +272,7 @@ export function IndustriesCarousel() {
     <div className="mt-6">
       <div
         ref={stageRef}
-        className="relative mx-auto h-[25rem] cursor-grab touch-pan-y select-none overflow-hidden [perspective:2000px] active:cursor-grabbing sm:h-[30rem] lg:h-[32rem]"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
+        className="relative mx-auto h-[25rem] touch-pan-y select-none overflow-hidden [perspective:2000px] sm:h-[30rem] lg:h-[32rem]"
         onPointerEnter={() => {
           hovering.current = true;
         }}
@@ -220,9 +280,10 @@ export function IndustriesCarousel() {
           hovering.current = false;
         }}
         onClickCapture={(event) => {
-          if (drag.current?.moved) {
+          if (suppressClick.current && event.detail !== 0) {
             event.preventDefault();
             event.stopPropagation();
+            suppressClick.current = false;
           }
         }}
       >
@@ -246,12 +307,15 @@ export function IndustriesCarousel() {
               return (
                 <li
                   key={slot}
-                  aria-hidden={isCopy || undefined}
-                  inert={isCopy}
+                  onPointerDown={(event) => onPointerDown(event, slot)}
+                  onPointerMove={onPointerMove}
+                  onPointerUp={endDrag}
+                  onPointerCancel={endDrag}
+                  onLostPointerCapture={endDrag}
                   ref={(node) => {
                     cardRefs.current[slot] = node;
                   }}
-                  className="absolute -ml-[7.5rem] -mt-[8.5rem] h-[17rem] w-60 [transform-style:preserve-3d] sm:-ml-[9rem] sm:w-72 lg:-ml-48 lg:-mt-36 lg:h-72 lg:w-96"
+                  className="absolute -ml-[7.5rem] -mt-[8.5rem] h-[17rem] w-60 cursor-grab [transform-style:preserve-3d] active:cursor-grabbing sm:-ml-[9rem] sm:w-72 lg:-ml-48 lg:-mt-36 lg:h-72 lg:w-96"
                   style={{
                     transform: `rotateY(${(slot * 360) / slots}deg) translateZ(330px)`,
                   }}
@@ -259,7 +323,15 @@ export function IndustriesCarousel() {
                   <Link
                     href={`/industries#${industry.id}`}
                     draggable={false}
-                    onFocus={() => goTo(index)}
+                    tabIndex={isCopy ? -1 : undefined}
+                    onFocus={(event) => {
+                      if (
+                        !drag.current &&
+                        event.currentTarget.matches(":focus-visible")
+                      ) {
+                        goTo(index);
+                      }
+                    }}
                     className={`group absolute inset-0 flex flex-col rounded-3xl border bg-white p-6 [backface-visibility:hidden] transition-[border-color,box-shadow] duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--marketing-brand-royal) ${
                       isActive
                         ? "border-blue-200 shadow-[0_30px_60px_-30px_rgba(29,78,216,0.55)]"

@@ -7,9 +7,9 @@ either work through a simple fallback today or use wording/data that SkyBridge m
 
 | Area | Works today as | To finish | Where |
 | :--- | :--- | :--- | :--- |
-| Booking & demos | Every "Book a Discovery Call" / "Book a Demo" button opens a modal with call expectations, regional phone/email links, and a link to the inquiry form. | Supply the shared Google Calendar appointment URL and set `NEXT_PUBLIC_BOOKING_URL`. The modal then embeds the calendar (+ "Open in new tab"), `/contact` shows it inline, and the CSP `frame-src` allows its origin automatically. | `src/app/_components/booking-modal.tsx`, `src/features/site-content/site-config.ts`, `next.config.ts` |
+| Booking & demos | Booking buttons use `NEXT_PUBLIC_BOOKING_URL`, falling back to the supplied Google Calendar route, which opens in a new tab. | The supplied route is a general calendar view, not a dedicated appointment page. Replace it with the live appointment URL when available; configured URLs are embedded in the modal and `/contact`. | `src/app/_components/booking-modal.tsx`, `src/features/site-content/site-config.ts`, `next.config.ts` |
 | Contact inquiry form | Validates in the browser (required fields, email format, consent, honeypot), then opens the visitor's email app pre-addressed to `info@skybridge-bpo.com`. No data is stored. | Replace the `mailto` hand-off with a Server Action: server-side validation, Resend email delivery, Cloudflare Turnstile, durable rate limiting (HTTP 429), and approved privacy/retention wording. | `src/app/contact/contact-form.tsx` (`handleSubmit`) |
-| Careers | "No open roles right now" empty state + "Email your CV" (`mailto:info@skybridge-bpo.com`). | TimeSync API docs + test access, role list rendering, on-site application form with PDF/DOCX ≤ 5 MB upload, and applicant-data privacy terms. | `src/app/careers/page.tsx`, `siteConfig.careers` |
+| Careers | Four supplied role titles are listed; candidates can email a CV to `info@skybridge-bpo.com`. | Role summaries, qualifications, work setup, and employment type were not supplied. Listings are currently maintained in source, not through a client editing portal. TimeSync integration and approved applicant-data handling are also pending. | `src/app/careers/page.tsx`, `siteConfig.careers` |
 | Insights articles | Four article cards marked "Coming soon" (no article pages). | Article bodies, final titles, `/insights/[slug]` route with `Article` JSON-LD. | `src/features/site-content/insights.ts` |
 | Legal pages | Return 404; footer links hidden. | Approved Privacy Policy & Terms text, then set `LEGAL_PAGES_APPROVED=true`. Add the Privacy Policy link to the form consent text at that point. | `src/app/privacy-policy`, `src/app/terms-of-service` |
 | Analytics | Not installed. | GA4 + consent banner after privacy approval (CSP needs the Google domains). | `next.config.ts`, `src/app/layout.tsx` |
@@ -17,11 +17,11 @@ either work through a simple fallback today or use wording/data that SkyBridge m
 
 ## 2. Data / assets SkyBridge must supply
 
-- **Logo** — `BrandMark` is a placeholder SVG monogram. Replace with official logo files. (`src/app/_components/brand-mark.tsx`)
-- **Photography** — no team, leadership, or office photos are used; About uses a styled HQ panel instead.
-- **Social links** — LinkedIn/Facebook URLs. Add to `siteConfig.socials`; the footer shows them automatically.
+- **Logo** — supplied full-color and white SkyBridge logos are used in the header/footer; the favicon uses the supplied bridge mark.
+- **Photography** — no team, leadership, or office photos are used; the client asked not to show the office.
+- **Social links** — the supplied LinkedIn URL is live in the footer; no Facebook URL was provided.
 - **Testimonials / case studies** — hidden (`showTestimonials: false`). Supply verified quotes with permission.
-- **Booking URL**, **TimeSync access**, **article content**, **legal text** — see table above.
+- **Dedicated booking URL**, **TimeSync access**, **article content**, **legal text** — see table above.
 
 ## 3. Copy written by default (please approve or replace)
 
@@ -30,7 +30,7 @@ The blueprint did not provide this text, so it was written conservatively withou
 - Pillar FAQs (3 per pillar) — `src/features/site-content/solutions.ts`
 - About: origin story paragraph, Mission, Vision, the four Values descriptions — `src/app/about/page.tsx`
 - Why SkyBridge: comparison wording and the four "Why the Philippines" points — `src/app/why-skybridge/page.tsx`
-- Careers benefits cards and empty-state text — `src/app/careers/page.tsx`
+- Careers benefits cards — `src/app/careers/page.tsx`
 - Three of the four article working titles (only the EOR title comes from the blueprint) — `src/features/site-content/insights.ts`
 - BPO engagement-model descriptions, AI band capability text, product mock sample data — `src/app/solutions/_components/*`, `src/app/_components/ai-automation-band.tsx`
 - Booking modal "What to expect on the call" bullets — `src/app/_components/booking-modal.tsx`

@@ -35,13 +35,22 @@ export default function ContactPage() {
                 <BookingButton variant="onDark" />
               </div>
             </div>
-            {bookingUrl && (
+            {bookingUrl && siteConfig.booking.embedCalendar ? (
               <iframe
                 src={bookingUrl}
                 title="SkyBridge appointment calendar"
                 loading="lazy"
                 className="h-[640px] w-full rounded-3xl border border-(--marketing-border)"
               />
+            ) : (
+              <a
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-(--marketing-border) px-5 text-sm font-semibold text-(--marketing-brand-navy) hover:border-(--marketing-brand-royal) hover:text-(--marketing-brand-royal)"
+              >
+                Open Google Calendar
+              </a>
             )}
             <ul aria-label="Regional contacts" className="space-y-3">
               {siteConfig.contacts.map((contact) => (

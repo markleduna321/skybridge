@@ -1,21 +1,27 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { onboardingSteps } from "@/features/site-content/onboarding";
 import { SectionHeading } from "./page-components";
 
+const STEP_DELAY_MS = 550;
+const ALL_LIT_HOLD_MS = 1600;
+
 const summary = [
   {
+    number: "01",
     title: "Align & Strategize",
     description: "Discovery call, scope, and the right mix of people and technology.",
     steps: "Steps 01–02",
   },
   {
+    number: "02",
     title: "Build & Onboard",
     description: "Sourcing, selection, agreement, orientation, and system setup.",
     steps: "Steps 03–06",
   },
   {
+    number: "03",
     title: "Scale & Optimize",
     description: "Operations handoff with ongoing support and quality assurance.",
     steps: "Steps 07–08",
@@ -24,67 +30,46 @@ const summary = [
 
 export function OnboardingTimeline({ showSummary = true }: { showSummary?: boolean }) {
   const railRef = useRef<HTMLOListElement>(null);
-  const traceRef = useRef<HTMLSpanElement>(null);
+  const litCountRef = useRef(0);
+  const [litCount, setLitCount] = useState(0);
 
   useEffect(() => {
     const rail = railRef.current;
-    const trace = traceRef.current;
-    if (!rail || !trace) return;
+    if (!rail) return;
 
-    let revert: (() => void) | undefined;
-    let cancelled = false;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let timer: number | undefined;
 
-    const initialize = async () => {
-      const [gsapModule, scrollModule] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
-      if (cancelled) return;
-      const gsap = gsapModule.gsap;
-      gsap.registerPlugin(scrollModule.ScrollTrigger);
-      const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          trace,
-          { scaleX: 0, scaleY: 0 },
-          {
-            scaleX: 1,
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: rail,
-              start: "top 80%",
-              end: "bottom 55%",
-              scrub: true,
-            },
-          },
-        );
-        gsap.fromTo(
-          rail.querySelectorAll("[data-step-dot]"),
-          { backgroundColor: "#ffffff", color: "#1D4ED8" },
-          {
-            backgroundColor: "#1D4ED8",
-            color: "#ffffff",
-            stagger: 0.12,
-            ease: "none",
-            scrollTrigger: {
-              trigger: rail,
-              start: "top 80%",
-              end: "bottom 55%",
-              scrub: true,
-            },
-          },
-        );
-      });
-      revert = () => media.revert();
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (!visible || document.hidden || reducedMotion.matches) return;
+
+      const allLit = litCountRef.current === onboardingSteps.length;
+      timer = window.setTimeout(
+        () => {
+          litCountRef.current = allLit ? 0 : litCountRef.current + 1;
+          setLitCount(litCountRef.current);
+          schedule();
+        },
+        allLit ? ALL_LIT_HOLD_MS : STEP_DELAY_MS,
+      );
     };
 
-    void initialize().catch((error: unknown) => {
-      console.error("Could not initialize the onboarding animation.", error);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
     });
+    observer.observe(rail);
+    reducedMotion.addEventListener("change", schedule);
+    document.addEventListener("visibilitychange", schedule);
+
     return () => {
-      cancelled = true;
-      revert?.();
+      window.clearTimeout(timer);
+      observer.disconnect();
+      observer.takeRecords();
+      reducedMotion.removeEventListener("change", schedule);
+      document.removeEventListener("visibilitychange", schedule);
     };
   }, []);
 
@@ -102,57 +87,79 @@ export function OnboardingTimeline({ showSummary = true }: { showSummary?: boole
         />
 
         {showSummary && (
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          <ul className="mt-10 grid gap-4 lg:grid-cols-3">
             {summary.map((phase, index) => (
               <li
                 key={phase.title}
-                className="relative overflow-hidden rounded-2xl border border-(--marketing-border) bg-white p-6"
+                className="group relative overflow-hidden rounded-3xl border border-(--marketing-border) bg-white p-6 shadow-[0_16px_40px_-32px_rgba(15,41,92,0.5)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_24px_48px_-32px_rgba(29,78,216,0.32)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -right-3 -top-6 font-heading text-8xl font-bold text-blue-50"
-                >
-                  {index + 1}
-                </span>
-                <p className="relative text-xs font-bold uppercase tracking-wide text-amber-700">
-                  {phase.steps}
-                </p>
-                <h3 className="relative mt-2 text-lg font-semibold text-(--marketing-brand-navy)">
+                  className={`absolute inset-x-0 top-0 h-1 ${
+                    index === 1
+                      ? "bg-gradient-to-r from-blue-400 to-(--marketing-brand-gold)"
+                      : "bg-(--marketing-brand-royal)"
+                  }`}
+                />
+                <div className="flex items-center justify-between gap-4">
+                  <span className="grid size-11 place-items-center rounded-2xl bg-blue-50 font-mono text-sm font-bold text-(--marketing-brand-royal) transition-colors group-hover:bg-(--marketing-brand-royal) group-hover:text-white motion-reduce:transition-none">
+                    {phase.number}
+                  </span>
+                  <span className="rounded-full bg-amber-50 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.08em] text-amber-800">
+                    {phase.steps}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-lg font-semibold text-(--marketing-brand-navy) sm:text-xl">
                   {phase.title}
                 </h3>
-                <p className="relative mt-2 text-sm leading-6">{phase.description}</p>
+                <p className="mt-2 max-w-md text-sm leading-6 text-(--marketing-text-body)">
+                  {phase.description}
+                </p>
               </li>
             ))}
           </ul>
         )}
 
-        <ol
-          ref={railRef}
-          className="relative mt-12 grid gap-6 pl-12 md:grid-cols-4 md:gap-x-5 md:gap-y-10 md:pl-0 xl:grid-cols-8"
-        >
-          <span
-            aria-hidden="true"
-            className="absolute bottom-2 left-[1.0625rem] top-2 w-0.5 bg-slate-200 md:hidden xl:bottom-auto xl:left-4 xl:right-4 xl:top-[1.0625rem] xl:block xl:h-0.5 xl:w-auto"
+        <div className="mt-12 rounded-3xl border border-(--marketing-border) bg-white/80 p-5 shadow-[0_20px_50px_-40px_rgba(15,41,92,0.45)] sm:p-7">
+          <h3
+            id="onboarding-steps-heading"
+            className="mb-3 font-heading text-lg font-semibold text-(--marketing-brand-navy)"
           >
-            <span
-              ref={traceRef}
-              className="absolute inset-0 origin-top bg-gradient-to-b from-(--marketing-brand-royal) to-(--marketing-brand-gold) xl:origin-left xl:bg-gradient-to-r"
-            />
-          </span>
-          {onboardingSteps.map((step) => (
-            <li key={step.number} className="relative">
+            The eight steps
+          </h3>
+
+          <div className="-mx-5 overflow-x-auto px-5 pt-2 pb-3 sm:-mx-7 sm:px-7 md:mx-0 md:px-0 xl:overflow-visible">
+            <div className="relative md:min-w-[1050px] xl:min-w-0">
               <span
-                data-step-dot
-                className="absolute -left-12 top-0 grid size-9 place-items-center rounded-full border-2 border-(--marketing-brand-royal) bg-(--marketing-brand-royal) font-mono text-xs font-bold text-white md:static"
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-5 left-[1.1875rem] top-5 w-0.5 bg-slate-200 md:bottom-auto md:left-[6.25%] md:right-[6.25%] md:top-[1.1875rem] md:h-0.5 md:w-auto"
+              />
+              <ol
+                ref={railRef}
+                aria-labelledby="onboarding-steps-heading"
+                className="relative grid gap-6 pl-12 md:grid-cols-8 md:gap-0 md:pl-0"
               >
-                {step.number}
-              </span>
-              <h3 className="text-sm font-semibold leading-6 text-(--marketing-brand-navy) md:mt-4">
-                {step.title}
-              </h3>
-            </li>
-          ))}
-        </ol>
+                {onboardingSteps.map((step, index) => (
+                  <li
+                    key={step.number}
+                    className="relative min-h-10 md:flex md:flex-col md:items-center md:px-2"
+                  >
+                    <span
+                      data-step-dot
+                      data-lit={index < litCount ? "" : undefined}
+                      className="absolute -left-12 top-0 grid size-10 place-items-center rounded-full border-2 border-(--marketing-brand-royal) bg-white font-mono text-xs font-bold text-(--marketing-brand-royal) shadow-[0_0_0_5px_white] motion-safe:transition-shadow motion-safe:duration-300 motion-safe:data-lit:bg-(--marketing-brand-royal) motion-safe:data-lit:text-white motion-safe:data-lit:shadow-[0_0_0_4px_#dbeafe,0_0_18px_3px_#1d4ed866] md:static md:z-10 md:mx-auto"
+                    >
+                      {step.number}
+                    </span>
+                    <h3 className="text-sm font-semibold leading-6 text-(--marketing-brand-navy) md:mt-4 md:w-full md:text-center">
+                      {step.title}
+                    </h3>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

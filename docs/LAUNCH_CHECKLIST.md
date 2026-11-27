@@ -11,11 +11,13 @@ current site is a review preview, not a production-ready public launch.
   "Illustrative interface".
 - Testimonials, case-study claims, performance figures, certifications, response-time guarantees,
   article text, social profiles, and team photography are not fabricated.
-- Booking and demo buttons open a booking modal. Without `NEXT_PUBLIC_BOOKING_URL` it shows call
-  expectations and regional contacts; with it, the modal and `/contact` embed the calendar.
+- Booking and demo buttons open a modal using `NEXT_PUBLIC_BOOKING_URL` or the supplied Google
+  Calendar route. The supplied general calendar view opens in a new tab; a configured booking URL
+  is embedded.
 - The contact form validates in the browser and opens the visitor's email app addressed to
-  `info@skybridge-bpo.com`; the site stores or logs no visitor data. Careers shows no vacancies
-  with an "Email your CV" link.
+  `info@skybridge-bpo.com`; the site stores or logs no visitor data. Careers lists the four supplied
+  role titles and links applications to that inbox; descriptions and qualifications are not yet
+  available.
 - Legal routes return 404 by default. `LEGAL_DRAFT_PREVIEW=true` is for a non-production review
   build only. `LEGAL_PAGES_APPROVED=true` is required before exposing approved legal pages and
   adding them to the sitemap.
@@ -31,25 +33,26 @@ current site is a review preview, not a production-ready public launch.
 ## Client items still needed
 
 - Confirm all service and product capabilities and approve the public copy.
-- Supply the booking URL (same calendar for discovery calls and demos).
+- Replace the supplied general Google Calendar route with a dedicated booking URL when available.
 - Supply the four pillar articles; confirm any testimonials or case studies before publication.
-- Supply approved logo files, authentic leadership/team/office photography, and active social URLs.
-- Supply/approve Privacy Policy and Terms of Service, including data flows, retention, applicant
-  data, and consent language.
-- Provide TimeSync API documentation, test access, approved vacancy data, and resume/application
-  handling requirements before enabling Careers.
-- Confirm final launch date and the complete legacy URL inventory/mappings.
+- Official logo files and a LinkedIn URL have been supplied. No office photos should be published;
+  Facebook, leadership, and team photo assets remain unprovided.
+- Supply/approve Privacy Policy and Terms of Service, including data flows, the requested
+  24-month retention period, applicant data, and consent language.
+- Provide role summaries, qualifications, work setup, employment type, TimeSync API documentation,
+  test access, and resume/application handling requirements before adding an application system.
+- Confirm final launch date and the remaining legacy URL inventory/mappings.
 
 ## Hosting and production access
 
 - Hostinger documentation currently lists up to five Node.js websites on the Unlimited web plan,
   and supports Next.js server mode with Node.js 20+. The account owner reports one deployed app;
   verify the exact plan/version, a free app slot, Node version, and resource limits in hPanel.
-- Confirm access to the Hostinger project, primary and legacy domains, DNS, SSL, and any required
-  redirect settings. Never commit hosting credentials.
-- `proxy.ts` contains HTTP 301 rules for `/case-studies` → `/insights`, the legacy slugs named in
-  the specification, `www` normalization, and the documented legacy domain. The redirects can
-  only be verified once the domains resolve to this app.
+- Confirm access to the Hostinger project, primary domain, DNS, SSL, and any required redirect
+  settings. Never commit hosting credentials.
+- `proxy.ts` returns HTTP 410 for `skybridgebposolutions.com` and its `www` host. Remove those
+  domain bindings at the registrar/host to take the legacy domain fully offline. The primary
+  `www` host and legacy paths still redirect as configured.
 - Confirm `NEXT_PUBLIC_SITE_URL` before deployment. Keep `ALLOW_INDEXING=false` for previews.
 - The production CSP allows `https://calendar.google.com` (and the configured booking URL's
   origin) in `frame-src`; analytics and Turnstile domains are not yet allowed. Update it only

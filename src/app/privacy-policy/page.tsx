@@ -37,7 +37,10 @@ export default function PrivacyPolicyPage() {
             <li>Confirm the legal entity name, address, and privacy contact.</li>
             <li>Describe personal data collected and the purposes for each use.</li>
             <li>Identify processors, hosting locations, and any cross-border transfers.</li>
-            <li>Set retention and deletion periods, including for applicant records.</li>
+            <li>
+              Confirm the requested 24-month retention period for inquiries and
+              applicant CVs, and document deletion practices.
+            </li>
             <li>Confirm data-subject request handling and applicable legal bases.</li>
             <li>Review consent wording before enabling forms or analytics.</li>
           </ul>

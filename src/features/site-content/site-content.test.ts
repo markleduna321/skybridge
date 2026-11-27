@@ -42,14 +42,32 @@ describe("site content", () => {
   });
 
   it("routes booking and inquiries through configured channels and keeps unverified evidence gated", () => {
+    const configuredBookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL?.trim();
     expect(siteConfig.booking.url).toBe(
-      process.env.NEXT_PUBLIC_BOOKING_URL?.trim() || undefined,
+      configuredBookingUrl || "https://calendar.google.com/calendar/u/0/r",
+    );
+    expect(siteConfig.booking.embedCalendar).toBe(
+      Boolean(
+        configuredBookingUrl &&
+          configuredBookingUrl !== "https://calendar.google.com/calendar/u/0/r",
+      ),
     );
     expect(siteConfig.inquiryForm).toEqual({
       recipient: "info@skybridge-bpo.com",
       delivery: "mailto",
     });
-    expect(siteConfig.careers.roles).toHaveLength(0);
+    expect(siteConfig.careers.roles.map((role) => role.title)).toEqual([
+      "Automotive Quotes Processor",
+      "Accounting Virtual Assistant",
+      "Executive Assistant",
+      "Business Development Representative",
+    ]);
+    expect(siteConfig.socials).toEqual([
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/company/skybridge-bpo-solutions/posts/?feedView=all",
+      },
+    ]);
     expect(siteConfig.showTestimonials).toBe(false);
     expect(siteConfig.contentReviewRequired).toBe(true);
   });
