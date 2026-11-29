@@ -84,7 +84,7 @@ function GlobeScene() {
         new THREE.Vector3(rgb[0]! / 255, rgb[1]! / 255, rgb[2]! / 255);
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      const camera = new THREE.PerspectiveCamera(27, 1, 0.1, 100);
       camera.position.set(0, 0, 9.6);
 
       const tilt = new THREE.Group();
@@ -126,7 +126,7 @@ function GlobeScene() {
                 void main() {
                   float facing = max(dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0);
                   float dots = texture2D(map, vUv).a;
-                  vec3 base = mix(ocean, land, dots * mix(0.35, 0.9, facing));
+                  vec3 base = mix(ocean, land, dots * mix(0.65, 1.0, facing));
                   float fresnel = pow(1.0 - facing, 2.2);
                   vec3 shaded = mix(base, rim, fresnel * 0.75);
                   shaded *= 0.94 + 0.06 * dot(vNormal, normalize(vec3(-0.4, 0.6, 0.7)));
@@ -189,8 +189,8 @@ function GlobeScene() {
                 uniforms: {
                   time,
                   offset: { value: index / routes.length },
-                  base: { value: color(BRAND.royal) },
-                  pulse: { value: color(BRAND.gold) },
+                  base: { value: color(BRAND.gold) },
+                  pulse: { value: color(BRAND.navy) },
                 },
                 vertexShader: /* glsl */ `
                   varying float vAlong;
@@ -209,7 +209,7 @@ function GlobeScene() {
                     float head = fract(time * 0.16 + offset) * 1.3 - 0.15;
                     float tail = head - vAlong;
                     float comet = tail >= 0.0 ? pow(1.0 - clamp(tail / 0.22, 0.0, 1.0), 2.0) : 0.0;
-                    gl_FragColor = vec4(mix(base, pulse, comet), 0.4 + comet * 0.6);
+                    gl_FragColor = vec4(mix(base, pulse, comet), 0.8 + comet * 0.2);
                   }
                 `,
                 transparent: true,
@@ -403,6 +403,7 @@ function GlobeScene() {
       data-hero-scene={webglActive ? "webgl" : "fallback"}
       className="relative aspect-square w-full"
     >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(ellipse_at_center,#dbeafe_0%,#eff6ff_45%,transparent_72%)]" />
       <div
         className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${webglActive ? "opacity-0" : "opacity-100"}`}
       >
@@ -427,6 +428,18 @@ function GlobeScene() {
           </span>
         ))}
       </div>
+      <ul aria-label="Regional connectivity" className="pointer-events-none absolute inset-0">
+        {[
+          { label: "PH Hub • PHT", position: "bottom-[12%] right-[4%]" },
+          { label: "USA • EST", position: "left-[2%] top-[24%]" },
+          { label: "EU • CET", position: "right-[4%] top-[10%]" },
+        ].map(({ label, position }) => (
+          <li key={label} className={`absolute ${position} flex items-center gap-2 rounded-xl border border-white/80 bg-white/75 px-3 py-2 text-xs font-semibold text-(--marketing-brand-navy) shadow-[0_8px_30px_rgba(15,41,92,0.1)] backdrop-blur-md sm:px-4 sm:py-3`}>
+            <span aria-hidden="true" className="size-2 rounded-full bg-(--marketing-brand-royal)" />
+            {label}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

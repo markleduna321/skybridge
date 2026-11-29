@@ -290,7 +290,7 @@ Follow these rules across every phase and PR:
 
   * Clean 2x2 editorial grid for the 4 upcoming pillar articles (`65ch` prose layout + `Article` JSON-LD). Zero legacy WordPress posts.
 
-* \[ \] **5.4** Build `/privacy-policy` and `/terms-of-service` (`68ch` clean prose for **SkyBridge Business Solutions**).
+* \[x\] **5.4** Build `/privacy-policy` and `/terms-of-service` (`68ch` clean prose for **SkyBridge Business Solutions**).
 
 * \[ \] **5.5** Implement `src/app/sitemap.ts`, `src/app/robots.ts`, and `Organization` JSON-LD in root layout.
 

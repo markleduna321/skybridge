@@ -62,6 +62,19 @@ body {
   overflow-x: clip;
 }
 
+.marketing-card {
+  border-top-width: 2px;
+  box-shadow: 0 8px 30px rgba(15, 41, 92, 0.06);
+  transition: transform 250ms, box-shadow 250ms, border-color 250ms;
+}
+
+.marketing-card:hover,
+.marketing-card:focus-within {
+  border-top-color: var(--marketing-brand-royal);
+  box-shadow: 0 14px 36px rgba(15, 41, 92, 0.1);
+  transform: translateY(-4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -69,5 +82,14 @@ body {
 
   dialog[open] {
     animation: none;
+  }
+
+  .marketing-card {
+    transition: none;
+  }
+
+  .marketing-card:hover,
+  .marketing-card:focus-within {
+    transform: none;
   }
 }

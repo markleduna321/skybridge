@@ -23,10 +23,11 @@ import {
   FrictionCollapseCard,
   LaunchCard,
   LaunchMilestoneRail,
-  ShiftCoverageCard,
   ValueStrip,
 } from "./pillar-features";
 import { ProductMock } from "./product-mocks";
+import { ShiftCoverageCard } from "./shift-coverage-card";
+import { SolutionCategories } from "./solution-categories";
 
 export function getSolution(id: SolutionPillarId): SolutionPillar {
   const solution = solutions.find((item) => item.id === id);
@@ -76,6 +77,9 @@ export function SolutionPage({ solution }: { solution: SolutionPillar }) {
       </PageHero>
 
       <ContentSection id="services" labelledBy="services-heading">
+        {solution.id === "bpo-services" || solution.id === "saas-technology" ? (
+          <SolutionCategories solution={solution} />
+        ) : (
         <div className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <span className="grid size-12 place-items-center rounded-2xl bg-blue-50 text-(--marketing-brand-royal)">
@@ -133,6 +137,7 @@ export function SolutionPage({ solution }: { solution: SolutionPillar }) {
             ))}
           </ul>
         </div>
+        )}
       </ContentSection>
 
       {solution.id === "bpo-services" && (

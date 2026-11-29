@@ -13,9 +13,8 @@ const companyLinks = [
   { label: "Contact Us", href: "/contact" },
 ];
 
-const legalLinksEnabled =
-  process.env.LEGAL_DRAFT_PREVIEW === "true" ||
-  process.env.LEGAL_PAGES_APPROVED === "true";
+const legalLinkClass =
+  "hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 const linkClass =
   "text-sm text-blue-50/80 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
@@ -83,32 +82,47 @@ export function SiteFooter() {
 
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-5 text-xs text-blue-50/70 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
-          <p>© 2026 {siteConfig.brand.legalName}. All rights reserved.</p>
-          {(legalLinksEnabled || siteConfig.socials.length > 0) && (
-            <div className="flex flex-wrap gap-x-5 gap-y-2">
-              {legalLinksEnabled && (
-                <>
-                  <Link className="hover:text-white" href="/privacy-policy">
-                    Privacy Policy
-                  </Link>
-                  <Link className="hover:text-white" href="/terms-of-service">
-                    Terms of Service
-                  </Link>
-                </>
-              )}
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>© 2026 {siteConfig.brand.legalName}. All rights reserved.</span>
+            <span aria-hidden="true" className="text-blue-50/40">·</span>
+            <span className="text-blue-50/60">
+              Built by{" "}
+              <a
+                href="https://asuratechsolutions.com/"
+                target="_blank"
+                rel="noopener"
+                className="underline-offset-2 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                asuraTECH Solutions
+              </a>
+            </span>
+          </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link className={legalLinkClass} href="/privacy-policy">
+              Privacy Policy
+            </Link>
+            <Link className={legalLinkClass} href="/terms-of-service">
+              Terms of Service
+            </Link>
               {siteConfig.socials.map((social) => (
                 <a
                   key={social.label}
-                  className="hover:text-white"
+                  className="inline-flex items-center gap-1.5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
+                  {social.label === "LinkedIn" && (
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2" />
+                      <path d="M7 10v7m4 0v-7m0 3c0-4 6-4 6 0v4" />
+                      <circle cx="7" cy="7" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  )}
                   {social.label}
                 </a>
               ))}
             </div>
-          )}
         </div>
       </div>
     </footer>

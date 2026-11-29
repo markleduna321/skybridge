@@ -13,7 +13,7 @@ export function HeroStaticFallback() {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 640 480"
+      viewBox="64 0 512 480"
       className="h-full w-full"
       fill="none"
     >
@@ -27,19 +27,19 @@ export function HeroStaticFallback() {
           <stop offset="1" stopColor="#1D4ED8" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="arc-line" x1="150" x2="500" y1="300" y2="140">
-          <stop stopColor="#1D4ED8" stopOpacity=".35" />
-          <stop offset=".5" stopColor="#1D4ED8" />
-          <stop offset="1" stopColor="#1D4ED8" stopOpacity=".35" />
+          <stop stopColor="#D4AF37" stopOpacity=".8" />
+          <stop offset=".5" stopColor="#D4AF37" />
+          <stop offset="1" stopColor="#D4AF37" stopOpacity=".8" />
         </linearGradient>
       </defs>
       <circle cx="320" cy="240" r="230" fill="url(#globe-glow)" />
       <circle cx="320" cy="240" r="180" fill="url(#globe-fill)" stroke="#1D4ED8" strokeOpacity=".15" />
-      <g fill="#1D4ED8" fillOpacity=".38">
+      <g fill="#1D4ED8" fillOpacity=".8">
         {dots.map((dot) => (
           <circle key={`${dot.x}-${dot.y}`} cx={dot.x} cy={dot.y} r={dot.r} />
         ))}
       </g>
-      <ellipse cx="320" cy="240" rx="250" ry="70" stroke="#D4AF37" strokeOpacity=".45" transform="rotate(-14 320 240)" />
+      <ellipse cx="320" cy="240" rx="250" ry="70" stroke="#D4AF37" strokeOpacity=".8" transform="rotate(-14 320 240)" />
       <path d="M392 300C380 200 250 130 200 170" stroke="url(#arc-line)" strokeWidth="2.5" strokeLinecap="round" />
       <path d="M392 300C450 210 470 150 430 130" stroke="url(#arc-line)" strokeWidth="2.5" strokeLinecap="round" />
       <path d="M200 170C260 90 380 80 430 130" stroke="url(#arc-line)" strokeWidth="2.5" strokeLinecap="round" />

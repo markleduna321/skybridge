@@ -18,8 +18,8 @@ inputs arrive, the current preview must instead satisfy these safety gates:
 - The contact form validates client-side and hands off to the visitor's email app (`mailto`);
   no request is sent to or persisted by the site.
 - Careers shows an empty vacancy state with an "Email your CV" link and no on-site application.
-- Legal routes are not found by default. A review build may expose them with
-  `LEGAL_DRAFT_PREVIEW=true`; approved production publication requires `LEGAL_PAGES_APPROVED=true`.
+- Legal routes publish the client-approved copy (November 28, 2026) and are linked in the footer
+  and inquiry consent text (TC-19).
 - Analytics is absent until consent and privacy language are approved.
 - TC-14, the calendar-iframe part of TC-15, TC-16's server response/Resend delivery, TC-19, and
   TC-23 remain deferred for integration UAT.

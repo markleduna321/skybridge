@@ -24,7 +24,7 @@ export function AiAutomationBand() {
   return (
     <section
       aria-labelledby="ai-heading"
-      className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-[var(--marketing-section-space)]"
+      className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
     >
       <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28">
@@ -57,12 +57,13 @@ export function AiAutomationBand() {
             className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-blue-100 via-white to-amber-50 blur-2xl"
           />
           <figure className="relative overflow-hidden rounded-3xl border border-(--marketing-border) bg-white shadow-[0_40px_80px_-40px_rgba(15,41,92,0.45)]">
-            <div className="flex items-center justify-between gap-3 border-b border-(--marketing-border) bg-(--marketing-surface) px-5 py-3">
+            <div className="flex items-center justify-between gap-3 border-b border-(--marketing-border) bg-[#F8FAFC] px-5 py-3">
               <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="size-2.5 rounded-full bg-slate-300" />
                 <span className="size-2.5 rounded-full bg-slate-300" />
                 <span className="size-2.5 rounded-full bg-slate-300" />
               </div>
+              <p className="text-xs font-semibold text-(--marketing-brand-navy)">SkyBridge Workflow</p>
               <IllustrativeLabel />
             </div>
             <AiWorkflowDemo />

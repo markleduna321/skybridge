@@ -42,9 +42,9 @@ credentials in source control.
   booking modal and on `/contact`.
 - `ALLOW_INDEXING` defaults to `false`; enable only after content, legal pages, and launch checks
   have been approved.
-- `LEGAL_DRAFT_PREVIEW=true` exposes non-production legal drafts for review. Do not set it on
-  production.
-- `LEGAL_PAGES_APPROVED=true` enables approved legal routes and adds them to the sitemap.
+
+The Privacy Policy and Terms of Service (approved by the client on November 28, 2026) are public;
+their verbatim copy lives in `src/features/site-content/legal.ts`.
 
 Inquiries currently open the visitor's email app (no backend). Careers shows an empty state
 with a CV email link until confirmed vacancies and the TimeSync API are available. See

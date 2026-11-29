@@ -31,7 +31,7 @@ export default function Home() {
           aria-hidden="true"
           className="pointer-events-none absolute -right-48 top-10 size-[42rem] rounded-full bg-blue-100/60 blur-3xl"
         />
-        <div className="relative mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-7xl items-center gap-6 px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,11fr)_minmax(0,10fr)] lg:px-10 lg:py-12">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-5 pb-16 pt-24 sm:px-8 lg:grid-cols-[minmax(0,11fr)_minmax(0,10fr)] lg:px-10 lg:pt-24">
           <div className="relative z-10">
             <p className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-(--marketing-brand-royal) backdrop-blur">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-(--marketing-brand-gold)" />
@@ -54,22 +54,22 @@ export default function Home() {
                 Explore Our Solutions
               </Link>
             </div>
-            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-(--marketing-border) pt-6">
+            <dl className="mt-10 grid max-w-lg grid-cols-3 divide-x divide-(--marketing-border) border-t border-(--marketing-border) pt-6">
               {[
                 ["4", "Integrated pillars"],
                 ["25", "Service categories"],
                 ["3", "Regional contacts"],
               ].map(([value, label]) => (
-                <div key={label} className="flex flex-col">
+                <div key={label} className="flex flex-col px-4 first:pl-0">
                   <dt className="text-xs leading-5 text-slate-500">{label}</dt>
-                  <dd className="order-first font-heading text-2xl font-semibold text-(--marketing-brand-navy)">
+                  <dd className="order-first font-heading text-3xl font-bold text-(--marketing-brand-navy)">
                     {value}
                   </dd>
                 </div>
               ))}
             </dl>
           </div>
-          <div className="relative mx-auto w-full max-w-[40rem] lg:mr-[-2rem]">
+          <div className="relative mx-auto w-full max-w-[40rem]">
             <HeroBridgeScene />
           </div>
         </div>

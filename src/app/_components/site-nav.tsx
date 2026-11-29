@@ -36,7 +36,7 @@ export function SiteNav() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-white/90 backdrop-blur-md transition-shadow motion-reduce:transition-none ${scrolled ? "border-(--marketing-border) shadow-[0_8px_30px_-20px_rgba(15,41,92,0.35)]" : "border-transparent"}`}
+      className={`sticky top-0 z-50 border-b border-(--marketing-border) bg-white/90 backdrop-blur-md transition-shadow motion-reduce:transition-none ${scrolled ? "shadow-[0_8px_30px_-20px_rgba(15,41,92,0.35)]" : "shadow-sm"}`}
     >
       <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-5 px-5 sm:px-8 lg:min-h-18 lg:px-10">
         <Link

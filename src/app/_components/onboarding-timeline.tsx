@@ -76,7 +76,7 @@ export function OnboardingTimeline({ showSummary = true }: { showSummary?: boole
   return (
     <section
       aria-labelledby="onboarding-heading"
-      className="bg-(--marketing-surface) px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-[var(--marketing-section-space)]"
+      className="bg-(--marketing-surface) px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeading

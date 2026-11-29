@@ -15,13 +15,108 @@ test("home presents approved structure without placeholder evidence", async ({
   await expect(page.getByText("4.9/5", { exact: true })).toHaveCount(0);
   await expect(page.getByText("Sarah Johnson")).toHaveCount(0);
   await expect(page.getByText("Michael Chen")).toHaveCount(0);
-  await expect(page.locator("main [data-pillar-chip]")).toHaveCount(4);
+  await expect(page.locator("main [data-pillar-chip]")).toHaveCount(0);
+  await expect(page.locator("[data-pillar-card]")).toHaveCount(4);
   const onboardingSection = page.locator("section").filter({
     has: page.getByRole("heading", {
       name: "From Discovery Call to Full Operations",
     }),
   });
   await expect(onboardingSection.locator("ol > li")).toHaveCount(8);
+});
+
+test("home refresh keeps the fold anchored and industry copy readable at desktop and mobile sizes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const header = page.locator("header").first();
+    await expect(header).toHaveCSS("border-bottom-color", "rgb(226, 232, 240)");
+    await expect(header).toHaveCSS("backdrop-filter", /blur/);
+    await expect(page.locator("main dl dd").first()).toHaveCSS("font-size", "30px");
+    const headerBox = await header.boundingBox();
+    const eyebrowBox = await page.locator("main > section").first().locator("p").first().boundingBox();
+    if (!headerBox || !eyebrowBox) throw new Error("Hero or navbar is not visible");
+    expect(eyebrowBox.y - headerBox.y - headerBox.height).toBeLessThanOrEqual(144);
+    if (width >= 1024) {
+      await expect(page.locator("main dl")).toBeInViewport({ ratio: 1 });
+    }
+    await expect(page.getByRole("list", { name: "Regional connectivity" }).getByRole("listitem")).toHaveCount(3);
+    for (const card of await page.locator("[data-pillar-card]").all()) {
+      await expect(card.locator("ul > li")).toHaveCount(2);
+    }
+    const workflow = page.locator('section[aria-labelledby="ai-heading"]');
+    await expect(workflow.getByText("Auto-triaged", { exact: true })).toBeVisible();
+    await expect(workflow.getByText("Synced to CRM", { exact: true })).toBeVisible();
+    await expect(workflow.getByText("Verified", { exact: true })).toBeVisible();
+    await expect(workflow.getByText("Just now", { exact: true })).toBeVisible();
+    const industries = page.locator('section[aria-labelledby="industries-heading"]');
+    await expect(industries).toHaveCSS("padding-top", width >= 1024 ? "112px" : "80px");
+    const ring = page.getByRole("list", { name: "Industries", exact: true });
+    await ring.scrollIntoViewIfNeeded();
+    const overflowing = await ring.locator(":scope > li > a").evaluateAll((cards) =>
+      cards.filter((card) => card.scrollHeight > card.clientHeight + 1).length,
+    );
+    expect(overflowing).toBe(0);
+    await expect(ring.locator("p").first()).toHaveCSS("-webkit-line-clamp", "none");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const footer = page.getByRole("contentinfo");
+    await expect(footer.getByRole("link", { name: "Privacy Policy", exact: true })).toHaveAttribute("href", "/privacy-policy");
+    await expect(footer.getByRole("link", { name: "Terms of Service", exact: true })).toHaveAttribute("href", "/terms-of-service");
+    await expect(footer.getByRole("link", { name: "LinkedIn" }).locator("svg")).toHaveCount(1);
+  }
+});
+
+test("BPO coverage region buttons change the illustrative schedule context", async ({ page }) => {
+  await page.goto("/solutions/bpo-services");
+  const regions = page.getByRole("group", { name: "Coverage region" });
+  await expect(regions.getByRole("button", { name: "USA", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await regions.getByRole("button", { name: "Europe", exact: true }).click();
+  await expect(regions.getByRole("button", { name: "Europe", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#coverage-schedule [aria-live]")).toContainText("CET / GMT");
+  await regions.getByRole("button", { name: "Philippines", exact: true }).click();
+  await expect(page.locator("#coverage-schedule [aria-live]")).toContainText("working in PHT");
+  await expect(regions.getByRole("button", { name: "Europe", exact: true })).toHaveAttribute("aria-pressed", "false");
+});
+
+test("SaaS before/after preview feeds fragmented tools into a SkyBridge dashboard", async ({ page }) => {
+  await page.goto("/solutions/saas-technology");
+  await expect(page.getByText("Before · fragmented tools")).toBeVisible();
+  await expect(page.getByText("HRIS attendance", { exact: true })).toBeVisible();
+  await expect(page.getByText("CRM stage", { exact: true })).toBeVisible();
+  await expect(page.getByText("Uptime · Live", { exact: true })).toBeVisible();
+});
+
+test("solution category expansion stays synchronized with index links and deep links", async ({ page }) => {
+  for (const [route, category, title, detail] of [
+    ["/solutions/bpo-services", "virtual-assistance", "Virtual Assistance", "Executive VA"],
+    ["/solutions/saas-technology", "business-automation", "Business Automation", "AI Integration"],
+  ]) {
+    await page.goto(route);
+    const index = page.getByRole("navigation", { name: / categories$/ });
+    await index.getByRole("link", { name: title }).click();
+    const button = page.locator(`#${category}`).getByRole("button");
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    await expect(index.getByRole("link", { name: title })).toHaveAttribute("aria-current", "location");
+    await expect(page.locator(`#${category}-items`).getByText(detail, { exact: true })).toBeVisible();
+    await button.click();
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator(`#${category}-items`)).toBeHidden();
+    await button.click();
+    await expect(index.getByRole("link", { name: title })).toHaveAttribute("aria-current", "location");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${route}#${category}`);
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator('#services button[aria-expanded="true"]')).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(button).toHaveAttribute("aria-expanded", "false");
+    await page.setViewportSize({ width: 1280, height: 900 });
+  }
 });
 
 test("onboarding steps glow in order, hold, and restart without scrolling", async ({
@@ -272,6 +367,8 @@ test("all documented public routes render", async ({ page }) => {
     "/careers",
     "/contact",
     "/insights",
+    "/privacy-policy",
+    "/terms-of-service",
     "/solutions",
     "/solutions/bpo-services",
     "/solutions/saas-technology",
@@ -375,17 +472,28 @@ test("EOR page contains its disclaimer and no comparison table", async ({
   await expect(page.getByText("Hire via EOR", { exact: false })).toBeVisible();
 });
 
-test("case studies permanently redirect and legal drafts stay private by default", async ({
-  request,
-}) => {
+test("case studies permanently redirect", async ({ request }) => {
   const redirect = await request.get("/case-studies", { maxRedirects: 0 });
   expect(redirect.status()).toBe(301);
   expect(redirect.headers().location).toBe("/insights");
+});
 
-  const legalDraft = await request.get("/privacy-policy", {
-    maxRedirects: 0,
-  });
-  expect(legalDraft.status()).toBe(404);
+test("approved legal pages are published and linked from the inquiry consent", async ({
+  page,
+}) => {
+  for (const [route, title, clause] of [
+    ["/privacy-policy", "Privacy Policy", "4. Data Retention (24-Month Policy)"],
+    ["/terms-of-service", "Terms of Service", "9. Governing Law & Contact"],
+  ]) {
+    const response = await page.goto(route);
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    await expect(page.getByRole("heading", { name: clause })).toBeVisible();
+    await expect(page.getByText(/draft|not approved/i)).toHaveCount(0);
+  }
+  await page.goto("/contact");
+  await page.locator("main").getByRole("link", { name: "Privacy Policy" }).click();
+  await expect(page).toHaveURL(/\/privacy-policy$/);
 });
 
 test("contact and footer expose the same regional contacts", async ({
@@ -417,6 +525,8 @@ test("public pages have no serious accessibility violations", async ({
     "/careers",
     "/contact",
     "/insights",
+    "/privacy-policy",
+    "/terms-of-service",
     "/solutions",
     "/solutions/bpo-services",
     "/solutions/saas-technology",

@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2, Send } from "lucide-react";
+import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 import { siteConfig } from "@/features/site-content/site-config";
 import { solutions } from "@/features/site-content/solutions";
@@ -173,7 +174,16 @@ export function ContactForm() {
               value="yes"
               className="mt-1 size-4 shrink-0 rounded border-(--marketing-border) accent-(--marketing-brand-royal)"
             />
-            <span>I agree that SkyBridge may contact me about this inquiry.</span>
+            <span>
+              I agree that SkyBridge may contact me about this inquiry and have read the{" "}
+              <Link
+                href="/privacy-policy"
+                className="font-semibold text-(--marketing-brand-royal) underline underline-offset-2"
+              >
+                Privacy Policy
+              </Link>
+              .
+            </span>
           </label>
           {errorText("consent")}
         </div>

@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   Check,
-  Clock3,
   FileSpreadsheet,
   FileText,
   Globe2,
@@ -16,44 +15,6 @@ import { BrandMark } from "../../_components/brand-mark";
 import { IllustrativeLabel, SectionHeading } from "../../_components/page-components";
 
 /* ---------- BPO ---------- */
-
-export function ShiftCoverageCard() {
-  const regions = [
-    { region: "USA", hours: "Your business hours", offset: "col-start-1 col-span-3" },
-    { region: "Europe", hours: "Your business hours", offset: "col-start-3 col-span-3" },
-    { region: "Philippines", hours: "Team schedule matched to you", offset: "col-start-2 col-span-4" },
-  ];
-  return (
-    <div className="rounded-3xl border border-(--marketing-border) bg-white p-6 shadow-[0_30px_60px_-40px_rgba(15,41,92,0.5)]">
-      <div className="flex items-center justify-between gap-3">
-        <p className="flex items-center gap-2 text-sm font-semibold text-(--marketing-brand-navy)">
-          <Clock3 aria-hidden="true" className="size-4 text-(--marketing-brand-royal)" />
-          Shift coverage
-        </p>
-        <IllustrativeLabel />
-      </div>
-      <ul className="mt-5 space-y-3">
-        {regions.map((item) => (
-          <li key={item.region}>
-            <div className="flex justify-between text-xs">
-              <span className="font-semibold text-(--marketing-brand-navy)">{item.region}</span>
-              <span className="text-slate-500">{item.hours}</span>
-            </div>
-            <div className="mt-1.5 grid grid-cols-6 gap-1 rounded-full bg-(--marketing-surface) p-1">
-              <span
-                className={`h-2.5 rounded-full ${item.region === "Philippines" ? "bg-(--marketing-brand-gold)" : "bg-(--marketing-brand-royal)"} ${item.offset}`}
-              />
-            </div>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-5 text-sm leading-6">
-        Philippine teams can work schedules aligned to US or European business
-        hours, so support runs while your customers are active.
-      </p>
-    </div>
-  );
-}
 
 const engagementModels = [
   {
@@ -114,13 +75,16 @@ export function FrictionCollapseCard() {
     { icon: FileText, label: "Copy-paste reporting" },
   ];
   return (
-    <div className="rounded-3xl border border-(--marketing-border) bg-white p-6 shadow-[0_30px_60px_-40px_rgba(15,41,92,0.5)]">
-      <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Before</p>
+    <div className="overflow-hidden rounded-3xl border border-(--marketing-border) bg-slate-50 p-5 shadow-[0_8px_30px_rgba(15,41,92,0.1)]">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Before · fragmented tools</p>
+        <IllustrativeLabel />
+      </div>
       <ul className="mt-3 grid grid-cols-2 gap-2">
         {frictions.map(({ icon: Icon, label }) => (
           <li
             key={label}
-            className="flex items-center gap-2 rounded-xl border border-dashed border-slate-300 px-3 py-2 text-xs text-slate-500 line-through decoration-slate-400"
+            className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-xs text-slate-600 line-through decoration-slate-400"
           >
             <Icon aria-hidden="true" className="size-3.5 shrink-0" />
             {label}
@@ -133,11 +97,31 @@ export function FrictionCollapseCard() {
         <span className="h-px flex-1 bg-(--marketing-border)" />
       </div>
       <p className="text-xs font-bold uppercase tracking-wide text-(--marketing-brand-royal)">After</p>
-      <div className="mt-3 flex items-center gap-3 rounded-2xl bg-(--marketing-brand-navy) p-4 text-white">
-        <BrandMark className="size-9" />
-        <div>
-          <p className="text-sm font-semibold">One connected system</p>
-          <p className="text-xs text-blue-50/75">HR, leads, CRM, hosting, and reporting</p>
+      <div className="mt-3 overflow-hidden rounded-2xl border border-blue-200 bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--marketing-border) px-4 py-3">
+          <BrandMark className="h-auto w-24" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-1 text-[0.65rem] font-semibold text-emerald-800">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-500" />
+            Uptime · Live
+          </span>
+        </div>
+        <div className="p-4">
+          <p className="text-sm font-semibold text-(--marketing-brand-navy)">One connected system</p>
+          <p className="mt-1 text-xs text-slate-500">Workspace overview · Sample data</p>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="rounded-xl bg-blue-50 p-3">
+              <p className="text-xs font-semibold text-(--marketing-brand-navy)">HRIS attendance</p>
+              <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-white px-2 py-1 text-[0.65rem] font-semibold text-blue-800"><Check aria-hidden="true" className="size-3" />Payroll ready</span>
+            </div>
+            <div className="rounded-xl bg-indigo-50 p-3">
+              <p className="text-xs font-semibold text-(--marketing-brand-navy)">CRM stage</p>
+              <p className="mt-2 text-xs font-semibold text-indigo-800">Qualified → Proposal</p>
+            </div>
+          </div>
+          <p className="mt-3 flex items-center gap-2 rounded-lg border border-(--marketing-border) px-3 py-2 text-xs text-slate-600">
+            <Check aria-hidden="true" className="size-3.5 text-emerald-600" />
+            Follow-up task created · Just now
+          </p>
         </div>
       </div>
     </div>

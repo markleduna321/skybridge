@@ -21,6 +21,7 @@ export type RegionalContact = {
 export type ServiceCategory = {
   id: string;
   title: string;
+  benefit?: string;
   items: readonly string[];
 };
 

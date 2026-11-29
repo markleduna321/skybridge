@@ -1,4 +1,4 @@
-import { BookOpen } from "lucide-react";
+import { BookOpen, Cog, Cpu, Users } from "lucide-react";
 import Link from "next/link";
 import { plannedArticles } from "@/features/site-content/insights";
 import { BookingButton } from "./booking-button";
@@ -8,7 +8,7 @@ import { pillarIcons } from "./pillar-icons";
 
 export function IndustriesShowcase() {
   return (
-    <ContentSection labelledBy="industries-heading">
+    <ContentSection labelledBy="industries-heading" className="bg-[#EFF6FF]">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading
           id="industries-heading"
@@ -27,14 +27,17 @@ export function IndustriesShowcase() {
 
 const integratedPoints = [
   {
+    icon: Users,
     title: "People",
     description: "Dedicated Philippine professionals for support, operations, sales, and specialized work.",
   },
   {
+    icon: Cpu,
     title: "Technology",
     description: "HRIS, CRM, lead generation, hosting, and automation configured around your team.",
   },
   {
+    icon: Cog,
     title: "Operations",
     description: "Business setup, EOR, compliance, SOPs, and HR structure handled locally.",
   },
@@ -44,7 +47,7 @@ export function WhySkyBridgeBand() {
   return (
     <section
       aria-labelledby="why-heading"
-      className="relative overflow-hidden bg-(--marketing-brand-navy) px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-10 lg:py-[var(--marketing-section-space)]"
+      className="relative overflow-hidden bg-(--marketing-brand-navy) px-5 py-20 text-white sm:px-8 lg:px-10 lg:py-28"
     >
       <div
         aria-hidden="true"
@@ -66,12 +69,13 @@ export function WhySkyBridgeBand() {
             Why businesses choose SkyBridge
           </Link>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-3">
-          {integratedPoints.map((point, index) => (
+        <ul className="grid gap-4 sm:grid-cols-3 lg:pr-4">
+          {integratedPoints.map(({ icon: Icon, ...point }, index) => (
             <li
               key={point.title}
-              className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm"
+              className="min-w-0 rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-sm"
             >
+              <Icon aria-hidden="true" className={`mb-5 size-7 ${index === 1 ? "text-blue-300" : "text-(--marketing-brand-gold)"}`} />
               <span className="font-mono text-xs font-semibold text-amber-200">
                 0{index + 1}
               </span>
@@ -107,6 +111,12 @@ export function FeaturedInsightsPreview() {
 }
 
 export function ArticleGrid({ className = "" }: { className?: string }) {
+  const headerTints = {
+    "bpo-services": "bg-blue-50 text-blue-800",
+    "saas-technology": "bg-indigo-50 text-indigo-800",
+    "eor-workforce": "bg-teal-50 text-teal-800",
+    "business-setup": "bg-amber-50 text-amber-900",
+  };
   return (
     <ul className={`grid gap-5 ${className}`}>
       {plannedArticles.map((article) => {
@@ -114,15 +124,11 @@ export function ArticleGrid({ className = "" }: { className?: string }) {
         return (
           <li
             key={article.pillar}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-(--marketing-border) bg-white"
+            className="marketing-card group flex flex-col overflow-hidden rounded-2xl border border-(--marketing-border) bg-white"
           >
-            <div className="relative flex h-36 items-end overflow-hidden bg-gradient-to-br from-(--marketing-brand-navy) to-(--marketing-brand-royal) p-5">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.18)_1px,transparent_1px)] [background-size:16px_16px]"
-              />
-              <Icon aria-hidden="true" className="absolute right-5 top-5 size-10 text-white/25" />
-              <span className="relative rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+            <div className={`relative flex h-36 items-end overflow-hidden p-5 ${headerTints[article.pillar]}`}>
+              <Icon aria-hidden="true" className="absolute right-5 top-5 size-10 opacity-70" />
+              <span className="relative rounded-full bg-white/70 px-3 py-1 text-xs font-semibold">
                 {article.pillarLabel}
               </span>
             </div>
@@ -131,7 +137,7 @@ export function ArticleGrid({ className = "" }: { className?: string }) {
                 {article.title}
               </h3>
               <p className="mt-2 flex-1 text-sm leading-6">{article.excerpt}</p>
-              <p className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <p className="mt-5 inline-flex items-center gap-2 text-xs text-slate-500">
                 <BookOpen aria-hidden="true" className="size-3.5" />
                 Coming soon
               </p>
@@ -151,8 +157,9 @@ export function ClosingCtaBand({
   description?: string;
 }) {
   return (
-    <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-(--marketing-brand-navy) px-7 py-12 text-white sm:px-12 sm:py-16 lg:px-16">
+    <section className="bg-[#F8FAFC] px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#1D4ED8] to-[#0F295C] px-7 py-12 text-white shadow-[0_16px_48px_rgba(15,41,92,0.15)] sm:px-12 sm:py-16 lg:px-16">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:40px_40px] [mask-image:linear-gradient(to_left,black,transparent)]" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-(--marketing-brand-royal)/50 blur-3xl"

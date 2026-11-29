@@ -17,6 +17,7 @@ export const solutions = [
       {
         id: "customer-experience",
         title: "Customer Experience",
+        benefit: "Keep customer conversations moving with dedicated, trained support.",
         items: [
           "Customer Service",
           "Inbound & Outbound Support",
@@ -26,11 +27,13 @@ export const solutions = [
       {
         id: "virtual-assistance",
         title: "Virtual Assistance",
+        benefit: "Give your team more time for priorities, not administrative tasks.",
         items: ["Executive VA", "General VA", "Administrative Assistance"],
       },
       {
         id: "back-office-operations",
         title: "Back Office Operations",
+        benefit: "Keep records, documents, and orders organized behind the scenes.",
         items: [
           "Data Entry",
           "Document Processing",
@@ -41,6 +44,7 @@ export const solutions = [
       {
         id: "sales-business-development",
         title: "Sales & Business Development",
+        benefit: "Turn prospecting and follow-ups into a consistent sales workflow.",
         items: [
           "Lead Generation",
           "Appointment Setting",
@@ -51,6 +55,7 @@ export const solutions = [
       {
         id: "industry-specific-support",
         title: "Industry-Specific Support",
+        benefit: "Work with support shaped around your sector's daily processes.",
         items: [
           "Automotive",
           "Oil & Gas",
@@ -64,6 +69,7 @@ export const solutions = [
       {
         id: "technical-specialized-support",
         title: "Technical & Specialized Support",
+        benefit: "Add focused operational expertise without stretching your core team.",
         items: [
           "Procurement",
           "Logistics",
@@ -74,6 +80,7 @@ export const solutions = [
       {
         id: "digital-marketing",
         title: "Digital Marketing",
+        benefit: "Keep campaigns and digital channels running with coordinated support.",
         items: [
           "Social Media Management",
           "SEO",
@@ -116,6 +123,7 @@ export const solutions = [
       {
         id: "hr-workforce-technology",
         title: "HR & Workforce Technology",
+        benefit: "Bring employee records and attendance into one organized workspace.",
         items: [
           "HRIS",
           "Employee Records",
@@ -126,11 +134,13 @@ export const solutions = [
       {
         id: "lead-generation-systems",
         title: "Lead Generation Systems",
+        benefit: "Capture and organize prospects before opportunities slip away.",
         items: ["Lead Capture", "Lead Management", "Prospecting Tools"],
       },
       {
         id: "crm-solutions",
         title: "CRM Solutions",
+        benefit: "Give your team a shared view of each customer and sales stage.",
         items: [
           "Zoho CRM",
           "CRM Implementation",
@@ -140,6 +150,7 @@ export const solutions = [
       {
         id: "business-automation",
         title: "Business Automation",
+        benefit: "Connect repetitive steps while keeping people in control of decisions.",
         items: [
           "Workflow Automation",
           "Process Automation",
@@ -149,6 +160,7 @@ export const solutions = [
       {
         id: "digital-solutions",
         title: "Digital Solutions",
+        benefit: "Build websites and applications around the way your business works.",
         items: [
           "Website Development",
           "Business Applications",
@@ -158,6 +170,7 @@ export const solutions = [
       {
         id: "reporting-analytics",
         title: "Reporting & Analytics",
+        benefit: "Turn scattered data into a clear view of operational performance.",
         items: [
           "Business Dashboards",
           "Performance Tracking",

@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, CheckCircle2, Inbox, Loader2, UserCheck } from "lucide-react";
+import { ArrowRight, Bot, CheckCircle2, Inbox, Loader2, UserCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 type Tone = "royal" | "gold" | "done";
@@ -8,10 +8,10 @@ type Tone = "royal" | "gold" | "done";
 // Rows are derived from the item id (id % length). Ids 3..0 form the static
 // first frame, so keep the first four entries in bottom-to-top order.
 const pool: { label: string; result: string; tone: Tone }[] = [
-  { label: "Weekly operations report", result: "Drafted", tone: "done" },
+  { label: "Weekly operations report", result: "Verified", tone: "done" },
   { label: "Timesheet exceptions", result: "Awaiting review", tone: "gold" },
-  { label: "New web lead · enrichment", result: "Added to CRM", tone: "royal" },
-  { label: "Customer email · refund request", result: "Routed to support", tone: "royal" },
+  { label: "New web lead · enrichment", result: "Synced to CRM", tone: "royal" },
+  { label: "Customer email · refund request", result: "Auto-triaged", tone: "royal" },
   { label: "Chat transcript · order status", result: "Reply drafted", tone: "done" },
   { label: "Invoice query · billing", result: "Routed to finance", tone: "royal" },
   { label: "Payroll cutoff check", result: "Awaiting review", tone: "gold" },
@@ -84,15 +84,15 @@ export function AiWorkflowDemo() {
   const activeStep = animating ? topStage : null;
 
   return (
-    <div ref={rootRef} className="grid gap-5 p-5 sm:p-7">
-      <ol className="grid grid-cols-3 gap-2 text-center text-xs font-semibold text-(--marketing-brand-navy)">
+    <div ref={rootRef} className="grid gap-4 p-4 sm:p-5">
+      <ol className="grid grid-cols-3 gap-4 text-center text-xs font-semibold text-(--marketing-brand-navy)">
         {steps.map(({ icon: Icon, label }, index) => {
           const active = activeStep === index;
           return (
             <li
               key={label}
               aria-current={active ? "step" : undefined}
-              className={`relative rounded-2xl border px-2 py-4 transition-[background-color,border-color,box-shadow,transform] duration-500 ${
+              className={`relative rounded-xl border px-2 py-3 transition-[background-color,border-color,box-shadow,transform] duration-500 motion-reduce:transition-none ${
                 active
                   ? "-translate-y-0.5 border-blue-200 bg-blue-50 shadow-[0_12px_24px_-16px_rgba(29,78,216,0.6)]"
                   : "border-(--marketing-border) bg-(--marketing-surface)"
@@ -108,8 +108,9 @@ export function AiWorkflowDemo() {
               {index < steps.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="absolute -right-2 top-1/2 z-10 h-0.5 w-4 -translate-y-1/2 overflow-visible bg-(--marketing-brand-gold)/50"
+                  className="absolute -right-4 top-1/2 z-10 w-4 -translate-y-1/2 text-(--marketing-brand-royal)"
                 >
+                  <ArrowRight className="size-4" />
                   {activeStep === index + 1 && (
                     <span
                       key={tick}
@@ -124,7 +125,7 @@ export function AiWorkflowDemo() {
       </ol>
 
       <div className="overflow-hidden rounded-2xl border border-(--marketing-border)">
-        <div className="flex items-center justify-between border-b border-(--marketing-border) px-4 py-3">
+        <div className="flex items-center justify-between border-b border-(--marketing-border) bg-[#F8FAFC] px-4 py-3">
           <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
             Workflow queue
           </p>
@@ -139,14 +140,17 @@ export function AiWorkflowDemo() {
           </span>
         </div>
         <ul className="divide-y divide-(--marketing-border)">
-          {rows.map(({ id, item, stage }) => (
+          {rows.map(({ id, item, stage }, index) => (
             <li
               key={id}
               className={`flex min-h-12 flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm transition-colors duration-500 ${
                 stage < 2 ? "bg-blue-50/60" : ""
               } ${animating && id >= VISIBLE_ROWS ? "animate-[workflow-row-in_500ms_cubic-bezier(0.16,1,0.3,1)]" : ""}`}
             >
-              <span className="font-medium text-(--marketing-brand-navy)">{item.label}</span>
+              <span className="min-w-0">
+                <span className="block font-medium text-(--marketing-brand-navy)">{item.label}</span>
+                <span className="mt-0.5 block text-xs text-slate-500">{index === 0 ? "Just now" : `${index * 2}m ago`}</span>
+              </span>
               <span
                 key={`${id}-${stage}`}
                 className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${

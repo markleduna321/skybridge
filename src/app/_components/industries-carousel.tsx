@@ -55,6 +55,8 @@ export function IndustriesCarousel() {
     cardRefs.current.forEach((card, index) => {
       if (!card) return;
       const facing = Math.cos(((angle.current + index * step) * Math.PI) / 180);
+      // Rear card boxes must not intercept interactions with visible front faces.
+      card.style.pointerEvents = facing > 0 ? "auto" : "none";
       const offset = offsets.current.get(index);
       const rotation = (angle.current * Math.PI) / 180;
       // Counter the ring rotation so dragging follows the pointer's screen axes.
@@ -272,7 +274,7 @@ export function IndustriesCarousel() {
     <div className="mt-6">
       <div
         ref={stageRef}
-        className="relative mx-auto h-[25rem] touch-pan-y select-none overflow-hidden [perspective:2000px] sm:h-[30rem] lg:h-[32rem]"
+        className="relative mx-auto h-[34rem] touch-pan-y select-none overflow-hidden [perspective:2000px] lg:h-[32rem]"
         onPointerEnter={() => {
           hovering.current = true;
         }}
@@ -295,7 +297,7 @@ export function IndustriesCarousel() {
           <ul
             ref={ringRef}
             aria-label="Industries"
-            className="absolute left-1/2 top-1/2 [transform-style:preserve-3d] lg:top-[57%]"
+            className="absolute left-1/2 top-1/2 [transform-style:preserve-3d]"
             style={{ transform: `translateZ(-330px) rotateY(0deg)` }}
           >
             {Array.from({ length: slots }, (_, slot) => {
@@ -315,7 +317,7 @@ export function IndustriesCarousel() {
                   ref={(node) => {
                     cardRefs.current[slot] = node;
                   }}
-                  className="absolute -ml-[7.5rem] -mt-[8.5rem] h-[17rem] w-60 cursor-grab [transform-style:preserve-3d] active:cursor-grabbing sm:-ml-[9rem] sm:w-72 lg:-ml-48 lg:-mt-36 lg:h-72 lg:w-96"
+                  className="absolute -ml-[8.5rem] -mt-60 h-[30rem] w-68 cursor-grab [transform-style:preserve-3d] active:cursor-grabbing sm:-ml-[9rem] sm:w-72 lg:-ml-48 lg:-mt-36 lg:h-96 lg:w-96"
                   style={{
                     transform: `rotateY(${(slot * 360) / slots}deg) translateZ(330px)`,
                   }}
@@ -358,10 +360,10 @@ export function IndustriesCarousel() {
                         {String(index + 1).padStart(2, "0")} / {String(COUNT).padStart(2, "0")}
                       </span>
                     </div>
-                    <h3 className="mt-6 text-lg font-semibold text-(--marketing-brand-navy)">
+                    <h3 className="mt-4 text-lg font-semibold text-(--marketing-brand-navy)">
                       {industry.name}
                     </h3>
-                    <p className="mt-2 line-clamp-3 text-sm leading-6">{industry.support}</p>
+                    <p className="mt-2 text-sm leading-6">{industry.support}</p>
                     <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-(--marketing-brand-royal)">
                       Explore
                       <ArrowUpRight
@@ -372,7 +374,7 @@ export function IndustriesCarousel() {
                   </Link>
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 grid place-items-center rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white [backface-visibility:hidden] [transform:rotateY(180deg)]"
+                    className="pointer-events-none absolute inset-0 grid place-items-center rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white [backface-visibility:hidden] [transform:rotateY(180deg)]"
                   >
                     <Icon className="size-10 text-blue-200" />
                   </div>

@@ -18,9 +18,9 @@ current site is a review preview, not a production-ready public launch.
   `info@skybridge-bpo.com`; the site stores or logs no visitor data. Careers lists the four supplied
   role titles and links applications to that inbox; descriptions and qualifications are not yet
   available.
-- Legal routes return 404 by default. `LEGAL_DRAFT_PREVIEW=true` is for a non-production review
-  build only. `LEGAL_PAGES_APPROVED=true` is required before exposing approved legal pages and
-  adding them to the sitemap.
+- Legal pages are public with copy approved by Cielo Cupta on November 28, 2026. Confirm the
+  effective date before launch, and update the policy if analytics, Turnstile, or an on-site
+  application form are added or omitted differently from what it describes.
 - Indexing is disabled by default. Set `ALLOW_INDEXING=true` only after content and launch
   approvals.
 - Analytics are not enabled. Add consent handling and approved privacy language before GA4.

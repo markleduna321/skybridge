@@ -128,7 +128,7 @@ export function ContentSection({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`w-full px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-[var(--marketing-section-space)] ${className}`}
+      className={`w-full px-5 py-20 sm:px-8 lg:px-10 lg:py-28 ${className}`}
     >
       <div className="mx-auto max-w-7xl">{children}</div>
     </section>
