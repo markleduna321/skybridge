@@ -52,6 +52,8 @@ with a CV email link until confirmed vacancies and the TimeSync API are availabl
 
 ## Hosting
 
-The application targets Hostinger Node.js Web Apps with Node.js 20 or newer. Confirm the
-account's plan, available app slot, build settings, domains, and environment variables in hPanel
-before deployment. The app expects the standard Next.js `build` script and server output.
+The application targets Hostinger Node.js Web Apps. In hPanel, use the Next.js preset,
+the Node.js runtime (22.x), and `npm run build` as the build command. This script uses Webpack for
+[Hostinger compatibility](https://www.hostinger.com/support/how-to-fix-next-js-16-turbopack-build-errors-on-hostinger/).
+Do not override it with bare `next build`, which uses Turbopack. Local `npm run dev` still uses
+Turbopack. Verify the deployed preview before pointing the live domain at it.
