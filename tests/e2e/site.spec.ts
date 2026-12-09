@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 test("home presents approved structure without placeholder evidence", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
 
   await expect(
@@ -22,7 +23,24 @@ test("home presents approved structure without placeholder evidence", async ({
       name: "From Discovery Call to Full Operations",
     }),
   });
-  await expect(onboardingSection.locator("ol > li")).toHaveCount(8);
+  await expect(onboardingSection.getByText("Steps 03–05")).toBeVisible();
+  await expect(onboardingSection.getByText("Steps 06–07")).toBeVisible();
+  const rail = onboardingSection.getByRole("list", { name: "The seven steps" });
+  await expect(rail.getByRole("listitem")).toHaveCount(7);
+  const { width, centers } = await rail.evaluate((element) => {
+    const bounds = element.getBoundingClientRect();
+    return {
+      width: bounds.width,
+      centers: Array.from(element.querySelectorAll("[data-step-dot]"), (dot) => {
+        const marker = dot.getBoundingClientRect();
+        return marker.left + marker.width / 2 - bounds.left;
+      }),
+    };
+  });
+  expect(centers).toHaveLength(7);
+  centers.forEach((center, index) => {
+    expect(center).toBeCloseTo(((index + 0.5) * width) / centers.length, 0);
+  });
 });
 
 test("home refresh keeps the fold anchored and industry copy readable at desktop and mobile sizes", async ({
@@ -126,10 +144,10 @@ test("onboarding steps glow in order, hold, and restart without scrolling", asyn
   await page.clock.install({ time: 0 });
   await page.clock.pauseAt(1000);
   await page.goto("/why-skybridge");
-  const rail = page.getByRole("list", { name: "The eight steps" });
+  const rail = page.getByRole("list", { name: "The seven steps" });
   const lit = rail.locator("[data-step-dot][data-lit]");
   const scroller = rail.locator("../..");
-  const steps = ["01", "02", "03", "04", "05", "06", "07", "08"];
+  const steps = ["01", "02", "03", "04", "05", "06", "07"];
   await rail.scrollIntoViewIfNeeded();
   const start = await scroller.evaluate((element) => ({
     railX: element.scrollLeft,
@@ -181,10 +199,10 @@ test("onboarding keeps the tablet rail static and readable with reduced motion",
   await page.clock.install({ time: 0 });
   await page.clock.pauseAt(1000);
   await page.goto("/why-skybridge");
-  const rail = page.getByRole("list", { name: "The eight steps" });
+  const rail = page.getByRole("list", { name: "The seven steps" });
   await rail.scrollIntoViewIfNeeded();
   await page.clock.runFor(6500);
-  await expect(rail.getByRole("listitem")).toHaveCount(8);
+  await expect(rail.getByRole("listitem")).toHaveCount(7);
   await expect(rail.locator("[data-step-dot][data-lit]")).toHaveCount(0);
   await expect(page.getByRole("button", { name: /animation/i })).toHaveCount(0);
   const scroller = rail.locator("../..");

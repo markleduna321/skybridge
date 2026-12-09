@@ -21,10 +21,10 @@ const linkClass =
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-(--marketing-brand-navy) text-white">
+    <footer className="relative overflow-hidden bg-(--marketing-dark) text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 -top-40 size-[30rem] rounded-full bg-(--marketing-brand-royal)/30 blur-3xl"
+        className="pointer-events-none absolute -left-40 -top-40 size-[30rem] rounded-full bg-(--marketing-brand-royal)/10 blur-3xl"
       />
       <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:px-10 lg:py-18">
         <div>

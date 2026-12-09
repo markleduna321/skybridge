@@ -64,19 +64,21 @@ until the required client inputs and approvals are available:
 | `/solutions/eor-workforce` | FR-02, FR-09 | Pillar 3: Focused **"Hire via EOR"** messaging, 6 subcategories (SSS/PhilHealth/Pag-IBIG/BIR/DOLE), compliance ledger stage, mandatory regulatory disclaimer. **No EOR vs. Local Entity table.** |
 | `/solutions/business-setup` | FR-02 | Pillar 4: 6 subcategories (SEC, BIR, LGU Permits, SOPs, HR Policies, Audits) + Launch Milestone Rail. |
 | `/industries` | FR-03 | 7 Priority Verticals: Automotive, Oil & Gas, Accounting & Finance, Construction & Engineering, Healthcare, E-Commerce, Legal. |
-| `/why-skybridge` | FR-04 | Integrated Partner vs. 4 Vendors comparison, Why the Philippines, 8-Step Onboarding Rail. |
+| `/why-skybridge` | FR-04 | Integrated Partner vs. 4 Vendors comparison, Why the Philippines, 7-Step Onboarding Rail. |
 | `/careers` | FR-05 | Open roles + on-site `<CareersApplicationForm />` wired to `POST /api/careers` → `src/lib/integrations/timesync.ts`. |
 | `/contact` | FR-06, FR-07 | Inline Google Calendar embed + 3 Regional Contact cards (PH, USA, EU/Poland) + Multi-Pillar Inquiry Form. |
 | `/insights` & `/insights/[slug]` | FR-08 | 4 new pillar-focused articles (no legacy WP blog migration). |
 | `/privacy-policy`, `/terms-of-service` | FR-09 | Legal pages for **SkyBridge Business Solutions**. |
 | `/api/contact`, `/api/careers`, `/api/health` | FR-05, FR-06, NFR-05 | Form handlers (Zod + Turnstile + Resend / TimeSync adapter) + uptime health endpoint. |
 
-## 5. Design System & Tailwind Tokens (Option A Light Mode)
+## 5. Design System & Tailwind Tokens (Alternating Light/Dark)
 
 | Token | Hex | UI Role | Contrast Note |
 | :--- | :--- | :--- | :--- |
 | `canvas` | `#FFFFFF` | Primary page background | Base canvas |
-| `surface` | `#F8FAFC` | Alternating sections & cards | Subtle elevation |
+| `surface` | `#F1F5F9` | Light section details & cards | Subtle elevation |
+| `dark` | `#0B0D12` | Neutral dark page heroes, bands & footer | White/light-gray text |
+| `dark-raised` | `#14171E` | Raised content on dark sections | White/light-gray text |
 | `brand-navy` | `#0F295C` | Display & section headings | 14.8:1 on `#FFFFFF` |
 | `text-body` | `#334155` | Body copy & descriptions | 7.2:1 on `#FFFFFF` |
 | `brand-royal` | `#1D4ED8` | Primary CTAs, active bars, links (hover `#1E40AF`) | 4.6:1 on `#FFFFFF` |

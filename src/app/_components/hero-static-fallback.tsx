@@ -19,11 +19,11 @@ export function HeroStaticFallback() {
     >
       <defs>
         <radialGradient id="globe-fill" cx="42%" cy="38%">
-          <stop stopColor="#FFFFFF" />
-          <stop offset="1" stopColor="#E8EFFE" />
+          <stop stopColor="#1E222B" />
+          <stop offset="1" stopColor="#101319" />
         </radialGradient>
         <radialGradient id="globe-glow">
-          <stop offset=".7" stopColor="#1D4ED8" stopOpacity=".14" />
+          <stop offset=".7" stopColor="#8A9BC0" stopOpacity=".18" />
           <stop offset="1" stopColor="#1D4ED8" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="arc-line" x1="150" x2="500" y1="300" y2="140">
@@ -33,8 +33,8 @@ export function HeroStaticFallback() {
         </linearGradient>
       </defs>
       <circle cx="320" cy="240" r="230" fill="url(#globe-glow)" />
-      <circle cx="320" cy="240" r="180" fill="url(#globe-fill)" stroke="#1D4ED8" strokeOpacity=".15" />
-      <g fill="#1D4ED8" fillOpacity=".8">
+      <circle cx="320" cy="240" r="180" fill="url(#globe-fill)" stroke="#8A9BC0" strokeOpacity=".3" />
+      <g fill="#C4CCDA" fillOpacity=".8">
         {dots.map((dot) => (
           <circle key={`${dot.x}-${dot.y}`} cx={dot.x} cy={dot.y} r={dot.r} />
         ))}
@@ -51,12 +51,12 @@ export function HeroStaticFallback() {
         { x: 430, y: 130, label: "Europe", dx: 14, dy: -10 },
       ].map((node) => (
         <g key={node.label}>
-          <circle cx={node.x} cy={node.y} r="16" fill="#1D4ED8" fillOpacity=".12" />
-          <circle cx={node.x} cy={node.y} r="6.5" fill="#1D4ED8" stroke="#fff" strokeWidth="2" />
+          <circle cx={node.x} cy={node.y} r="16" fill="#D4AF37" fillOpacity=".18" />
+          <circle cx={node.x} cy={node.y} r="6.5" fill="#D4AF37" stroke="#fff" strokeWidth="2" />
           <text
             x={node.x + node.dx}
             y={node.y + node.dy}
-            fill="#0F295C"
+            fill="#FFFFFF"
             fontFamily="sans-serif"
             fontSize="13"
             fontWeight="600"

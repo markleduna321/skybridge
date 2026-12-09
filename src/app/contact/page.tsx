@@ -23,7 +23,7 @@ export default function ContactPage() {
       <ContentSection>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="space-y-5">
-            <div className="relative overflow-hidden rounded-3xl bg-(--marketing-brand-navy) p-8 text-white">
+            <div className="relative overflow-hidden rounded-3xl bg-(--marketing-dark) p-8 text-white">
               <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-(--marketing-brand-royal)/60 blur-3xl" />
               <CalendarDays aria-hidden="true" className="relative size-8 text-(--marketing-brand-gold)" />
               <h2 className="relative mt-5 text-2xl font-semibold">Book a discovery call</h2>

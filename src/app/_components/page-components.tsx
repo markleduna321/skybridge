@@ -41,25 +41,25 @@ export function PageHero({
   aside?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-(--marketing-border) bg-white">
+    <section className="relative overflow-hidden border-b border-white/10 bg-(--marketing-dark) text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-36 -top-32 size-[28rem] rounded-full bg-blue-100/70 blur-3xl"
+        className="pointer-events-none absolute -right-36 -top-32 size-[28rem] rounded-full bg-(--marketing-brand-royal)/15 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)] opacity-70"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]"
       />
       <div
         className={`relative mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28 ${aside ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center" : ""}`}
       >
         <div>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="mt-4 max-w-4xl font-heading text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-(--marketing-brand-navy) sm:text-5xl lg:text-6xl">
+          <Eyebrow className="text-(--marketing-brand-gold)!">{eyebrow}</Eyebrow>
+          <h1 className="mt-4 max-w-4xl font-heading text-4xl font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
             {title}
           </h1>
           {description && (
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-(--marketing-text-body) sm:text-xl">
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-300 sm:text-xl">
               {description}
             </p>
           )}
@@ -94,7 +94,7 @@ export function SectionHeading({
   return (
     <div className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}>
       {eyebrow && (
-        <Eyebrow className={dark ? "text-blue-200!" : ""}>{eyebrow}</Eyebrow>
+        <Eyebrow className={dark ? "text-(--marketing-brand-gold)!" : ""}>{eyebrow}</Eyebrow>
       )}
       <h2
         id={id}
@@ -104,7 +104,7 @@ export function SectionHeading({
       </h2>
       {description && (
         <p
-          className={`mt-4 text-base leading-7 sm:text-lg ${dark ? "text-blue-50/85" : "text-(--marketing-text-body)"}`}
+          className={`mt-4 text-base leading-7 sm:text-lg ${dark ? "text-zinc-300" : "text-(--marketing-text-body)"}`}
         >
           {description}
         </p>

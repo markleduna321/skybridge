@@ -64,9 +64,10 @@ export default function CareersPage() {
         </ul>
       </ContentSection>
 
-      <ContentSection id="openings" labelledBy="openings-heading" className="scroll-mt-20 bg-(--marketing-surface)">
+      <ContentSection id="openings" labelledBy="openings-heading" className="scroll-mt-20 bg-(--marketing-dark) text-white">
         <SectionHeading
           id="openings-heading"
+          tone="dark"
           eyebrow="Open positions"
           title="Join the SkyBridge Team"
           description="Explore our current openings. Role summaries and qualifications will be added as they are finalized."
@@ -75,7 +76,7 @@ export default function CareersPage() {
           {siteConfig.careers.roles.map((role) => (
             <li
               key={role.title}
-              className="flex flex-col justify-between gap-6 rounded-3xl border border-(--marketing-border) bg-white p-7 sm:p-8"
+              className="flex flex-col justify-between gap-6 rounded-3xl border border-(--marketing-border) bg-white p-7 text-(--marketing-text-body) sm:p-8"
             >
               <div>
                 <span className="grid size-12 place-items-center rounded-2xl bg-blue-50 text-(--marketing-brand-royal)">

@@ -18,13 +18,13 @@ const summary = [
     number: "02",
     title: "Build & Onboard",
     description: "Sourcing, selection, agreement, orientation, and system setup.",
-    steps: "Steps 03–06",
+    steps: "Steps 03–05",
   },
   {
     number: "03",
     title: "Scale & Optimize",
     description: "Operations handoff with ongoing support and quality assurance.",
-    steps: "Steps 07–08",
+    steps: "Steps 06–07",
   },
 ];
 
@@ -76,14 +76,14 @@ export function OnboardingTimeline({ showSummary = true }: { showSummary?: boole
   return (
     <section
       aria-labelledby="onboarding-heading"
-      className="bg-(--marketing-surface) px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
+      className="bg-white px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           id="onboarding-heading"
           eyebrow="How we work"
           title="From Discovery Call to Full Operations"
-          description="A clear, eight-step path that takes you from the first conversation to a fully supported operation."
+          description="A clear path from the first conversation to a fully supported operation."
         />
 
         {showSummary && (
@@ -125,25 +125,31 @@ export function OnboardingTimeline({ showSummary = true }: { showSummary?: boole
             id="onboarding-steps-heading"
             className="mb-3 font-heading text-lg font-semibold text-(--marketing-brand-navy)"
           >
-            The eight steps
+            The seven steps
           </h3>
 
           <div className="-mx-5 overflow-x-auto px-5 pt-2 pb-3 sm:-mx-7 sm:px-7 md:mx-0 md:px-0 xl:overflow-visible">
-            <div className="relative md:min-w-[1050px] xl:min-w-0">
+            <div className="relative">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-5 left-[1.1875rem] top-5 w-0.5 bg-slate-200 md:bottom-auto md:left-[6.25%] md:right-[6.25%] md:top-[1.1875rem] md:h-0.5 md:w-auto"
+                className="pointer-events-none absolute bottom-5 left-[1.1875rem] top-5 w-0.5 bg-slate-200 md:hidden"
               />
               <ol
                 ref={railRef}
                 aria-labelledby="onboarding-steps-heading"
-                className="relative grid gap-6 pl-12 md:grid-cols-8 md:gap-0 md:pl-0"
+                className="relative grid gap-6 pl-12 md:auto-cols-[minmax(8.25rem,1fr)] md:grid-flow-col md:gap-0 md:pl-0"
               >
                 {onboardingSteps.map((step, index) => (
                   <li
                     key={step.number}
                     className="relative min-h-10 md:flex md:flex-col md:items-center md:px-2"
                   >
+                    {index < onboardingSteps.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-1/2 top-[1.1875rem] hidden h-0.5 w-full bg-slate-200 md:block"
+                      />
+                    )}
                     <span
                       data-step-dot
                       data-lit={index < litCount ? "" : undefined}

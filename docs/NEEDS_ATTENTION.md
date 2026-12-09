@@ -34,7 +34,7 @@ The blueprint did not provide this text, so it was written conservatively withou
 - Three of the four article working titles (only the EOR title comes from the blueprint) — `src/features/site-content/insights.ts`
 - BPO engagement-model descriptions, AI band capability text, product mock sample data — `src/app/solutions/_components/*`, `src/app/_components/ai-automation-band.tsx`
 - Booking modal "What to expect on the call" bullets — `src/app/_components/booking-modal.tsx`
-- Onboarding 3-phase summary mapping (Steps 01–02 / 03–06 / 07–08) — `src/app/_components/onboarding-timeline.tsx`
+- Onboarding 3-phase summary mapping (Steps 01–02 / 03–05 / 06–07) — `src/app/_components/onboarding-timeline.tsx`
 - Page hero headlines/descriptions for About, Why SkyBridge, Industries, Insights, Careers, Contact.
 
 ## 4. Claims deliberately left out until verified

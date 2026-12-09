@@ -19,7 +19,7 @@ describe("site content", () => {
     ).toBe(25);
   });
 
-  it("contains the seven requested industries and eight ordered onboarding steps", () => {
+  it("contains the seven requested industries and seven ordered onboarding steps", () => {
     expect(industries.map((industry) => industry.name)).toEqual([
       "Automotive",
       "Oil & Gas",
@@ -29,15 +29,14 @@ describe("site content", () => {
       "E-Commerce",
       "Legal",
     ]);
-    expect(onboardingSteps.map((step) => step.number)).toEqual([
-      "01",
-      "02",
-      "03",
-      "04",
-      "05",
-      "06",
-      "07",
-      "08",
+    expect(onboardingSteps.map(({ number, title }) => `${number} ${title}`)).toEqual([
+      "01 Client Discovery Call",
+      "02 Job Description & Scope",
+      "03 Candidate Sourcing & Tech Mapping",
+      "04 Final Selection & Agreement",
+      "05 Employee Orientation & System Setup",
+      "06 Client Operations Handoff",
+      "07 Ongoing Support & QA",
     ]);
   });
 

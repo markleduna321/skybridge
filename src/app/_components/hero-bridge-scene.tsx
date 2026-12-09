@@ -28,8 +28,12 @@ const BRAND = {
   royal: [0x1d, 0x4e, 0xd8],
   navy: [0x0f, 0x29, 0x5c],
   gold: [0xd4, 0xaf, 0x37],
-  ocean: [0xf5, 0xf8, 0xff],
-  rim: [0xc9, 0xd7, 0xfb],
+  // Dark-hero palette: graphite ocean, silver land dots, subtle cool rim light.
+  ocean: [0x14, 0x17, 0x1e],
+  land: [0xc4, 0xcc, 0xda],
+  rim: [0x3a, 0x42, 0x55],
+  glow: [0x8a, 0x9b, 0xc0],
+  pulse: [0xff, 0xff, 0xff],
 } as const;
 
 export function HeroBridgeScene() {
@@ -104,7 +108,7 @@ function GlobeScene() {
               uniforms: {
                 map: { value: landTexture },
                 ocean: { value: color(BRAND.ocean) },
-                land: { value: color(BRAND.royal) },
+                land: { value: color(BRAND.land) },
                 rim: { value: color(BRAND.rim) },
               },
               vertexShader: /* glsl */ `
@@ -143,7 +147,7 @@ function GlobeScene() {
         track(new THREE.SphereGeometry(GLOBE_RADIUS * 1.14, 64, 48)),
         track(
           new THREE.ShaderMaterial({
-            uniforms: { glow: { value: color(BRAND.royal) } },
+            uniforms: { glow: { value: color(BRAND.glow) } },
             vertexShader: /* glsl */ `
               varying vec3 vNormal;
               void main() {
@@ -156,7 +160,7 @@ function GlobeScene() {
               varying vec3 vNormal;
               void main() {
                 float edge = clamp(-vNormal.z / 0.52, 0.0, 1.0);
-                gl_FragColor = vec4(glow, pow(edge, 2.4) * 0.22);
+                gl_FragColor = vec4(glow, pow(edge, 2.4) * 0.3);
               }
             `,
             side: THREE.BackSide,
@@ -190,7 +194,7 @@ function GlobeScene() {
                   time,
                   offset: { value: index / routes.length },
                   base: { value: color(BRAND.gold) },
-                  pulse: { value: color(BRAND.navy) },
+                  pulse: { value: color(BRAND.pulse) },
                 },
                 vertexShader: /* glsl */ `
                   varying float vAlong;
@@ -403,7 +407,7 @@ function GlobeScene() {
       data-hero-scene={webglActive ? "webgl" : "fallback"}
       className="relative aspect-square w-full"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(ellipse_at_center,#dbeafe_0%,#eff6ff_45%,transparent_72%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.07)_0%,rgba(212,175,55,0.04)_45%,transparent_72%)]" />
       <div
         className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${webglActive ? "opacity-0" : "opacity-100"}`}
       >
@@ -421,7 +425,7 @@ function GlobeScene() {
             ref={(element) => {
               labelRefs.current[index] = element;
             }}
-            className="absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded-full border border-blue-100 bg-white/95 px-3 py-1 text-xs font-semibold text-(--marketing-brand-navy) opacity-0 shadow-[0_8px_20px_-10px_rgba(15,41,92,0.45)] will-change-transform"
+            className="absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-(--marketing-dark-raised)/90 px-3 py-1 text-xs font-semibold text-white opacity-0 shadow-[0_8px_20px_-10px_rgba(0,0,0,0.6)] will-change-transform"
           >
             <span className="size-1.5 rounded-full bg-(--marketing-brand-gold)" />
             {hub.label}
@@ -434,8 +438,8 @@ function GlobeScene() {
           { label: "USA • EST", position: "left-[2%] top-[24%]" },
           { label: "EU • CET", position: "right-[4%] top-[10%]" },
         ].map(({ label, position }) => (
-          <li key={label} className={`absolute ${position} flex items-center gap-2 rounded-xl border border-white/80 bg-white/75 px-3 py-2 text-xs font-semibold text-(--marketing-brand-navy) shadow-[0_8px_30px_rgba(15,41,92,0.1)] backdrop-blur-md sm:px-4 sm:py-3`}>
-            <span aria-hidden="true" className="size-2 rounded-full bg-(--marketing-brand-royal)" />
+          <li key={label} className={`absolute ${position} flex items-center gap-2           rounded-xl border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-white shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur-md sm:px-4 sm:py-3`}>
+                      <span aria-hidden="true" className="size-2 rounded-full bg-(--marketing-brand-gold)" />
             {label}
           </li>
         ))}
@@ -502,7 +506,7 @@ function createMarkerTexture(THREE: typeof Three) {
     context.beginPath();
     context.arc(size / 2, size / 2, size * 0.46, 0, Math.PI * 2);
     context.fill();
-    context.fillStyle = "#0f295c";
+    context.fillStyle = "#d4af37";
     context.beginPath();
     context.arc(size / 2, size / 2, size * 0.3, 0, Math.PI * 2);
     context.fill();

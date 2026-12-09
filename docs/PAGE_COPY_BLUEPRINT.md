@@ -46,7 +46,7 @@ Until supplied or approved, keep booking unavailable, show no open vacancies, an
 - **Section 5 (`<OnboardingTimeline />`):**
   - Heading: **From Discovery Call to Full Operations**
   - 3-Step Summary: (1) Align & Strategize, (2) Build & Onboard, (3) Scale & Optimize.
-  - 8-Step Flow: 01 Client Discovery Call → 02 Job Description & Scope → 03 Candidate Sourcing & Tech Mapping → 04 Client Candidate Selection & Demos → 05 Final Selection & Agreement → 06 Employee Orientation & System Setup → 07 Client Operations Handoff → 08 Ongoing Support & QA.
+  - 7-Step Flow: 01 Client Discovery Call → 02 Job Description & Scope → 03 Candidate Sourcing & Tech Mapping → 04 Final Selection & Agreement → 05 Employee Orientation & System Setup → 06 Client Operations Handoff → 07 Ongoing Support & QA.
 - **Section 6 (`<TestimonialsSection />`):** Gated by `siteConfig.SHOW_TESTIMONIALS: false` until verified client quotes arrive.
 - **Section 7 (`<FeaturedInsightsPreview />`):** 4 upcoming pillar-focused article cards linking to `/insights`.
 - **Section 8 (`<ClosingCtaBand />`):**
@@ -104,7 +104,7 @@ Until supplied or approved, keep booking unavailable, show no open vacancies, an
 ## 5. About Us (`/about`), Why SkyBridge (`/why-skybridge`) & Careers (`/careers`)
 
 - **`/about`:** San Carlos City, Negros Occidental HQ origin story, Mission, Vision, Values (Integrity, Excellence, Partnership, Accountability), leadership/office photo section, and PH/USA/EU presence.
-- **`/why-skybridge`:** One Integrated SkyBridge Partner vs. Managing 4 Separate Vendors, Why the Philippines (English fluency, cultural alignment, skilled talent, cost efficiency), and 8-Step Onboarding Flow.
+- **`/why-skybridge`:** One Integrated SkyBridge Partner vs. Managing 4 Separate Vendors, Why the Philippines (English fluency, cultural alignment, skilled talent, cost efficiency), and 7-Step Onboarding Flow.
 - **`/careers`:** Headline **Build Your Career With SkyBridge**, filterable `<OpenRolesList />` (clicking a role pre-fills the form), and sticky `<CareersApplicationForm />` (`fullName`, `email`, `phone`, `positionId`/`positionTitle`, `experienceYears`, `portfolioOrLinkedIn`, `coverNote`, `resumeFile` PDF/DOCX ≤ 5MB, `consentAccepted`, honeypot, Turnstile) submitting to `POST /api/careers` (TimeSync adapter).
 
 ## 6. Contact (`/contact`), Insights (`/insights`) & Legal

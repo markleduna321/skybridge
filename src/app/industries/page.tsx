@@ -41,7 +41,7 @@ export default function IndustriesPage() {
         </ul>
       </nav>
 
-      <ContentSection>
+      <ContentSection className="bg-(--marketing-dark) text-white">
         <ul className="space-y-5">
           {industries.map((industry, index) => {
             const Icon = industryIcons[industry.id] ?? Briefcase;
@@ -75,7 +75,7 @@ export default function IndustriesPage() {
                     {services.map((service) => (
                       <li
                         key={service}
-                        className="flex items-start gap-2.5 rounded-xl bg-(--marketing-surface) px-4 py-3 text-sm"
+                        className="flex items-start gap-2.5 rounded-xl bg-(--marketing-surface) px-4 py-3 text-sm text-(--marketing-text-body)"
                       >
                         <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-(--marketing-brand-gold)" />
                         <span className="first-letter:uppercase">{service}</span>

@@ -24,12 +24,13 @@ export function AiAutomationBand() {
   return (
     <section
       aria-labelledby="ai-heading"
-      className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
+      className="relative overflow-hidden bg-(--marketing-dark) px-5 py-20 text-white sm:px-8 lg:px-10 lg:py-28"
     >
       <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28">
           <SectionHeading
             id="ai-heading"
+            tone="dark"
             eyebrow="Cross-cutting capability"
             title="Practical AI & Automation Across Every Workflow"
             description="We don't treat AI as a buzzword or an isolated add-on. Across our BPO teams, CRM pipelines, and proprietary software, we pair skilled professionals with practical automation so your operation runs faster with fewer errors."
@@ -37,14 +38,14 @@ export function AiAutomationBand() {
           <ul className="mt-8 space-y-5">
             {capabilities.map(({ icon: Icon, title, description }) => (
               <li key={title} className="flex gap-4">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-(--marketing-brand-royal)">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-(--marketing-brand-gold)">
                   <Icon aria-hidden="true" className="size-5" />
                 </span>
                 <span>
-                  <span className="block font-semibold text-(--marketing-brand-navy)">
+                  <span className="block font-semibold text-white">
                     {title}
                   </span>
-                  <span className="mt-1 block text-sm leading-6">{description}</span>
+                  <span className="mt-1 block text-sm leading-6 text-zinc-400">{description}</span>
                 </span>
               </li>
             ))}
@@ -54,9 +55,9 @@ export function AiAutomationBand() {
         <div className="relative">
           <div
             aria-hidden="true"
-            className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-blue-100 via-white to-amber-50 blur-2xl"
+            className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-(--marketing-brand-royal)/20 via-transparent to-(--marketing-brand-gold)/15 blur-3xl"
           />
-          <figure className="relative overflow-hidden rounded-3xl border border-(--marketing-border) bg-white shadow-[0_40px_80px_-40px_rgba(15,41,92,0.45)]">
+          <figure className="relative overflow-hidden rounded-3xl border border-(--marketing-border) bg-white text-(--marketing-text-body) shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
             <div className="flex items-center justify-between gap-3 border-b border-(--marketing-border) bg-[#F8FAFC] px-5 py-3">
               <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="size-2.5 rounded-full bg-slate-300" />

@@ -8,7 +8,7 @@ import { pillarIcons } from "./pillar-icons";
 
 export function IndustriesShowcase() {
   return (
-    <ContentSection labelledBy="industries-heading" className="bg-[#EFF6FF]">
+    <ContentSection labelledBy="industries-heading" className="bg-white">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading
           id="industries-heading"
@@ -47,11 +47,11 @@ export function WhySkyBridgeBand() {
   return (
     <section
       aria-labelledby="why-heading"
-      className="relative overflow-hidden bg-(--marketing-brand-navy) px-5 py-20 text-white sm:px-8 lg:px-10 lg:py-28"
+      className="relative overflow-hidden bg-(--marketing-dark) px-5 py-20 text-white sm:px-8 lg:px-10 lg:py-28"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-0 size-[36rem] rounded-full bg-(--marketing-brand-royal)/40 blur-3xl"
+        className="pointer-events-none absolute -right-40 top-0 size-[36rem] rounded-full bg-(--marketing-brand-royal)/15 blur-3xl"
       />
       <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
         <div>
@@ -80,7 +80,7 @@ export function WhySkyBridgeBand() {
                 0{index + 1}
               </span>
               <h3 className="mt-4 text-xl font-semibold">{point.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-blue-50/80">
+              <p className="mt-2 text-sm leading-6 text-zinc-300">
                 {point.description}
               </p>
             </li>
@@ -93,15 +93,16 @@ export function WhySkyBridgeBand() {
 
 export function FeaturedInsightsPreview() {
   return (
-    <ContentSection labelledBy="insights-heading">
+    <ContentSection labelledBy="insights-heading" className="bg-(--marketing-dark) text-white">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading
           id="insights-heading"
+          tone="dark"
           eyebrow="Insights"
           title="Practical Guides for Growing Businesses"
           description="One focused guide for each pillar, written for founders and operators planning their next step."
         />
-        <Link href="/insights" className={buttonStyles.secondary}>
+        <Link href="/insights" className={buttonStyles.onDark}>
           Visit Insights
         </Link>
       </div>
@@ -124,7 +125,7 @@ export function ArticleGrid({ className = "" }: { className?: string }) {
         return (
           <li
             key={article.pillar}
-            className="marketing-card group flex flex-col overflow-hidden rounded-2xl border border-(--marketing-border) bg-white"
+            className="marketing-card group flex flex-col overflow-hidden rounded-2xl border border-(--marketing-border) bg-white text-(--marketing-text-body)"
           >
             <div className={`relative flex h-36 items-end overflow-hidden p-5 ${headerTints[article.pillar]}`}>
               <Icon aria-hidden="true" className="absolute right-5 top-5 size-10 opacity-70" />
@@ -157,12 +158,12 @@ export function ClosingCtaBand({
   description?: string;
 }) {
   return (
-    <section className="bg-[#F8FAFC] px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#1D4ED8] to-[#0F295C] px-7 py-12 text-white shadow-[0_16px_48px_rgba(15,41,92,0.15)] sm:px-12 sm:py-16 lg:px-16">
+    <section className="bg-white px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#22262E] to-(--marketing-dark) px-7 py-12 text-white shadow-[0_16px_48px_rgba(15,41,92,0.15)] sm:px-12 sm:py-16 lg:px-16">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:40px_40px] [mask-image:linear-gradient(to_left,black,transparent)]" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-(--marketing-brand-royal)/50 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-white/10 blur-3xl"
         />
         <div
           aria-hidden="true"

@@ -63,7 +63,7 @@ export default function AboutPage() {
               description="SkyBridge began as SkyBridge BPO Solutions in San Carlos City, Negros Occidental. As clients asked for more than outsourced teams, we grew into SkyBridge Business Solutions — bringing workforce, technology, employment, and business setup support together under one partner."
             />
           </div>
-          <div className="relative overflow-hidden rounded-3xl bg-(--marketing-brand-navy) p-8 text-white sm:p-10">
+          <div className="relative overflow-hidden rounded-3xl bg-(--marketing-dark) p-8 text-white sm:p-10">
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:18px_18px]"
@@ -89,9 +89,9 @@ export default function AboutPage() {
         </div>
       </ContentSection>
 
-      <ContentSection className="bg-(--marketing-surface)">
+      <ContentSection className="bg-(--marketing-dark) text-white">
         <div className="grid gap-5 md:grid-cols-2">
-          <article className="rounded-3xl border border-(--marketing-border) bg-white p-8 sm:p-10">
+          <article className="rounded-3xl border border-(--marketing-border) bg-white p-8 text-(--marketing-text-body) sm:p-10">
             <Compass aria-hidden="true" className="size-8 text-(--marketing-brand-royal)" />
             <h2 className="mt-5 text-2xl font-semibold text-(--marketing-brand-navy)">Our mission</h2>
             <p className="mt-3 leading-7">
@@ -100,7 +100,7 @@ export default function AboutPage() {
               operational expertise.
             </p>
           </article>
-          <article className="rounded-3xl border border-(--marketing-border) bg-white p-8 sm:p-10">
+          <article className="rounded-3xl border border-(--marketing-border) bg-white p-8 text-(--marketing-text-body) sm:p-10">
             <Eye aria-hidden="true" className="size-8 text-(--marketing-brand-royal)" />
             <h2 className="mt-5 text-2xl font-semibold text-(--marketing-brand-navy)">Our vision</h2>
             <p className="mt-3 leading-7">

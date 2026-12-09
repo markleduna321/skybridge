@@ -22,7 +22,7 @@ export default function SolutionsPage() {
       >
         <BookingButton />
       </PageHero>
-      <ContentSection>
+      <ContentSection className="bg-(--marketing-dark) text-white">
         <ul className="space-y-5">
           {solutions.map((solution) => {
             const Icon = pillarIcons[solution.id];
@@ -30,7 +30,7 @@ export default function SolutionsPage() {
               <li key={solution.id}>
                 <Link
                   href={solution.route}
-                  className="group grid gap-6 rounded-3xl border border-(--marketing-border) bg-white p-7 transition-[border-color,box-shadow] hover:border-blue-200 hover:shadow-[0_24px_48px_-30px_rgba(15,41,92,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--marketing-brand-royal) motion-reduce:transition-none sm:p-9 lg:grid-cols-[auto_minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-10"
+                  className="group grid gap-6 rounded-3xl border border-(--marketing-border) bg-white p-7 text-(--marketing-text-body) transition-[border-color,box-shadow] hover:border-blue-200 hover:shadow-[0_24px_48px_-30px_rgba(15,41,92,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--marketing-brand-royal) motion-reduce:transition-none sm:p-9 lg:grid-cols-[auto_minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-10"
                 >
                   <span className="grid size-16 place-items-center rounded-2xl bg-blue-50 text-(--marketing-brand-royal) transition-colors group-hover:bg-(--marketing-brand-royal) group-hover:text-white motion-reduce:transition-none">
                     <Icon aria-hidden="true" className="size-7" />

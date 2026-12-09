@@ -96,7 +96,7 @@ export default function WhySkyBridgePage() {
               ))}
             </ul>
           </div>
-          <div className="relative overflow-hidden rounded-3xl bg-(--marketing-brand-navy) p-7 text-white sm:p-9">
+          <div className="relative overflow-hidden rounded-3xl bg-(--marketing-dark) p-7 text-white sm:p-9">
             <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-(--marketing-brand-royal)/50 blur-3xl" />
             <h3 className="relative text-lg font-semibold">One integrated SkyBridge partner</h3>
             <ul className="relative mt-6 space-y-3">
@@ -114,16 +114,17 @@ export default function WhySkyBridgePage() {
         </div>
       </ContentSection>
 
-      <ContentSection className="bg-(--marketing-surface)" labelledBy="ph-heading">
+      <ContentSection className="bg-(--marketing-dark) text-white" labelledBy="ph-heading">
         <SectionHeading
           id="ph-heading"
+          tone="dark"
           eyebrow="Why the Philippines"
           title="A Strong Base for Growing Teams"
           description="Our delivery is rooted in the Philippines, giving clients access to a professional workforce that fits naturally into global operations."
         />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {philippines.map(({ icon: Icon, title, description }) => (
-            <li key={title} className="rounded-3xl border border-(--marketing-border) bg-white p-7">
+            <li key={title} className="rounded-3xl border border-(--marketing-border) bg-white p-7 text-(--marketing-text-body)">
               <span className="grid size-12 place-items-center rounded-2xl bg-blue-50 text-(--marketing-brand-royal)">
                 <Icon aria-hidden="true" className="size-6" />
               </span>

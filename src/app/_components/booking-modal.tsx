@@ -93,7 +93,7 @@ export function BookingModal() {
         ) : (
           <div className="overflow-y-auto px-6 py-6 sm:px-8 sm:py-8">
             <div className="grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-              <div className="rounded-2xl bg-(--marketing-brand-navy) p-6 text-white">
+              <div className="rounded-2xl bg-(--marketing-dark) p-6 text-white">
                 <CalendarDays aria-hidden="true" className="size-8 text-(--marketing-brand-gold)" />
                 <p className="mt-4 font-heading text-lg font-semibold">
                   What to expect on the call

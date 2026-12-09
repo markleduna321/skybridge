@@ -71,7 +71,7 @@ export function SolutionPage({ solution }: { solution: SolutionPillar }) {
         aside={<HeroVisual />}
       >
         <BookingButton />
-        <Link href="#services" className={buttonStyles.secondary}>
+        <Link href="#services" className={buttonStyles.onDark}>
           View services
         </Link>
       </PageHero>
@@ -141,15 +141,16 @@ export function SolutionPage({ solution }: { solution: SolutionPillar }) {
       </ContentSection>
 
       {solution.id === "bpo-services" && (
-        <ContentSection className="bg-(--marketing-surface)">
+        <ContentSection className="bg-(--marketing-dark) text-white">
           <EngagementModels />
         </ContentSection>
       )}
 
       {solution.products && (
-        <ContentSection className="bg-(--marketing-surface)" labelledBy="products-heading">
+        <ContentSection className="bg-(--marketing-dark) text-white" labelledBy="products-heading">
           <SectionHeading
             id="products-heading"
+            tone="dark"
             eyebrow="Technology portfolio"
             title="Systems Ready to Deploy for Your Team"
             description="Explore the platforms we implement and support, then book a demo to see one configured for your workflow."
@@ -158,7 +159,7 @@ export function SolutionPage({ solution }: { solution: SolutionPillar }) {
             {solution.products.map((product, index) => (
               <li
                 key={product.name}
-                className={`flex flex-col rounded-3xl border border-(--marketing-border) bg-white p-6 ${index === 0 ? "xl:col-span-2" : ""}`}
+                className={`flex flex-col rounded-3xl border border-(--marketing-border) bg-white p-6 text-(--marketing-text-body) ${index === 0 ? "xl:col-span-2" : ""}`}
               >
                 <div className="relative rounded-2xl bg-gradient-to-br from-blue-50 to-white p-4">
                   <IllustrativeLabel className="absolute right-3 top-3 z-10" />
@@ -187,14 +188,15 @@ export function SolutionPage({ solution }: { solution: SolutionPillar }) {
       )}
 
       {solution.id === "eor-workforce" && (
-        <ContentSection className="bg-(--marketing-surface)">
+        <ContentSection className="bg-(--marketing-dark) text-white">
           <EorResponsibilitySplit />
         </ContentSection>
       )}
 
       {solution.id === "business-setup" && (
-        <ContentSection className="bg-(--marketing-surface)">
+        <ContentSection className="bg-(--marketing-dark) text-white">
           <SectionHeading
+            tone="dark"
             eyebrow="Launch milestones"
             title="From Registration to a Running Operation"
             description="Each milestone builds on the last, so your business is established correctly and ready to operate."

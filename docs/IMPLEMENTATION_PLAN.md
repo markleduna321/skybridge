@@ -186,7 +186,7 @@ Follow these rules across every phase and PR:
 
 * \[ \] **2.6** Build `src/components/sections/IndustriesShowcase.tsx`: 7-tile light bento grid linking to `/industries`.
 
-* \[ \] **2.7** Build `src/components/sections/OnboardingTimeline.tsx`: Scroll-progress rail expanding the 3-step summary into the 8-step onboarding flow.
+* \[ \] **2.7** Build `src/components/sections/OnboardingTimeline.tsx`: Scroll-progress rail expanding the 3-step summary into the 7-step onboarding flow.
 
 * \[ \] **2.8** Build `src/components/sections/TestimonialsSection.tsx` (gated by `siteConfig.SHOW_TESTIMONIALS`), `FeaturedInsightsPreview.tsx` (4 pillar article slots), and `ClosingCtaBand.tsx` (Deep Navy `#0F295C` closing band).
 

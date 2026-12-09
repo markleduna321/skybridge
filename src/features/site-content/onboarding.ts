@@ -18,26 +18,21 @@ export const onboardingSteps = [
   },
   {
     number: "04",
-    title: "Client Candidate Selection & Demos",
-    reviewStatus: "client-review",
-  },
-  {
-    number: "05",
     title: "Final Selection & Agreement",
     reviewStatus: "client-review",
   },
   {
-    number: "06",
+    number: "05",
     title: "Employee Orientation & System Setup",
     reviewStatus: "client-review",
   },
   {
-    number: "07",
+    number: "06",
     title: "Client Operations Handoff",
     reviewStatus: "client-review",
   },
   {
-    number: "08",
+    number: "07",
     title: "Ongoing Support & QA",
     reviewStatus: "client-review",
   },

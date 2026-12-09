@@ -77,7 +77,7 @@ export function PillarGrid() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-(--marketing-surface) px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
+      className="relative bg-white px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
       aria-labelledby="pillars-heading"
     >
       <div className="mx-auto max-w-7xl">

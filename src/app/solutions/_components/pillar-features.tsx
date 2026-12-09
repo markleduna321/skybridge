@@ -38,6 +38,7 @@ export function EngagementModels() {
   return (
     <>
       <SectionHeading
+        tone="dark"
         eyebrow="Engagement models"
         title="Structured Around How You Want to Work"
         description="Choose the level of support that fits today, and change it as you grow."
@@ -46,7 +47,7 @@ export function EngagementModels() {
         {engagementModels.map(({ icon: Icon, title, description }, index) => (
           <li
             key={title}
-            className={`rounded-3xl border p-7 ${index === 1 ? "border-(--marketing-brand-royal) bg-(--marketing-brand-navy) text-white" : "border-(--marketing-border) bg-white"}`}
+            className={`rounded-3xl border p-7 ${index === 1 ? "border-(--marketing-brand-royal) bg-(--marketing-dark) text-white" : "border-(--marketing-border) bg-white text-(--marketing-text-body)"}`}
           >
             <Icon
               aria-hidden="true"
@@ -130,7 +131,7 @@ export function FrictionCollapseCard() {
 
 export function ValueStrip() {
   return (
-    <div className="rounded-3xl bg-gradient-to-r from-(--marketing-brand-navy) to-(--marketing-brand-royal) px-7 py-10 text-center text-white sm:px-12">
+    <div className="rounded-3xl bg-gradient-to-r from-[#22262E] to-(--marketing-dark) px-7 py-10 text-center text-white sm:px-12">
       <p className="font-heading text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
         Tailored Systems. Practical AI.{" "}
         <span className="text-(--marketing-brand-gold)">Built Around Your Team.</span>
@@ -189,6 +190,7 @@ export function EorResponsibilitySplit() {
   return (
     <>
       <SectionHeading
+        tone="dark"
         eyebrow="How EOR works"
         title="You Lead the Work. We Handle the Employment."
         description="Grow a Philippine team without establishing a local entity."
@@ -197,7 +199,7 @@ export function EorResponsibilitySplit() {
         {columns.map((column) => (
           <div
             key={column.title}
-            className={`rounded-3xl p-7 sm:p-9 ${column.tone === "dark" ? "bg-(--marketing-brand-navy) text-white" : "border border-(--marketing-border) bg-white"}`}
+            className={`rounded-3xl p-7 sm:p-9 ${column.tone === "dark" ? "bg-(--marketing-dark) text-white" : "border border-(--marketing-border) bg-white text-(--marketing-text-body)"}`}
           >
             <h3 className={`text-xl font-semibold ${column.tone === "dark" ? "text-white" : "text-(--marketing-brand-navy)"}`}>
               {column.title}
@@ -224,7 +226,7 @@ export function ComplianceDisclaimer({ text }: { text: string }) {
   return (
     <aside
       aria-label="Regulatory disclaimer"
-      className="flex gap-4 rounded-2xl border border-(--marketing-border) border-l-4 border-l-(--marketing-brand-gold) bg-(--marketing-surface) p-6"
+      className="flex gap-4 rounded-2xl border border-(--marketing-border) border-l-4 border-l-(--marketing-brand-gold) bg-white p-6"
     >
       <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-(--marketing-brand-navy)" />
       <p className="text-sm leading-6 text-slate-800">{text}</p>
